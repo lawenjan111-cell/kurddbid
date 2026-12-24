@@ -1,0 +1,1528 @@
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Sleek Thin Scrollbars in Light & Night Mode */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.36);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.45);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  scrollbar-width: thin;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================================================== */
+/* CRISP APPLE STORE & KURD BID LUXURY EDITORIAL DESIGN SYSTEM                */
+/* ========================================================================== */
+body {
+  position: relative;
+  background-color: #F6F7FB;
+  background-image: radial-gradient(980px 380px at 50% -80px, rgba(124, 58, 237, 0.07), transparent 70%);
+  background-repeat: no-repeat;
+  color: #0F172A;
+  overflow-x: hidden;
+  line-height: 1.58;
+  padding-top: env(safe-area-inset-top);
+  overscroll-behavior-y: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#authScreen {
+  background: radial-gradient(700px circle at 50% 0%, rgba(109, 40, 217, 0.06) 0%, rgba(245, 246, 250, 0) 70%), #F5F6FA !important;
+}
+
+html[dir="ltr"] body,
+html[dir="ltr"] button,
+html[dir="ltr"] input,
+html[dir="ltr"] select,
+html[dir="ltr"] textarea {
+  font-family: 'Inter', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  line-height: 1.48;
+}
+
+select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.35 !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
+  background-position: left 12px center;
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  padding-left: 34px !important;
+  padding-right: 12px !important;
+}
+
+select::picker-icon {
+  display: none !important;
+  content: "" !important;
+}
+
+select::-ms-expand {
+  display: none !important;
+}
+
+html[dir="ltr"] select,
+select[dir="ltr"] {
+  background-position: right 12px center;
+  padding-right: 34px !important;
+  padding-left: 14px !important;
+}
+
+select option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr-num:where(:not(.hidden):not(.flex):not(.inline-flex):not(.block):not(.grid)) {
+  display: inline-block;
+}
+
+/* ========================================================================== */
+/* CLEAN PORCELAIN CARDS & SUBTLE FROSTED APPLE NAVIGATION CHROME             */
+/* ========================================================================== */
+.bb-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 10px 26px -8px rgba(15, 23, 42, 0.065);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+}
+
+.bb-card-hover:hover {
+  transform: translateY(-2.5px);
+  border-color: rgba(124, 58, 237, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 14px 32px -8px rgba(109, 40, 217, 0.13),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.bb-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.06);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Sleek Floating Search & Category Porcelain Pills */
+.kb-search-pill {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 14px -4px rgba(15, 23, 42, 0.05);
+}
+
+/* ========================================================================== */
+/* FULL-BLEED PROGRESSIVE-BLUR EDITORIAL ITEM CARD (v64)                      */
+/* ========================================================================== */
+.kb-editorial-card {
+  position: relative;
+  overflow: hidden;
+  contain: layout paint;
+  border-radius: 26px;
+  background: #141927;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 16px 34px -12px rgba(15, 23, 42, 0.22),
+    0 4px 10px -2px rgba(15, 23, 42, 0.07);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  touch-action: pan-y;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kb-editorial-card:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow:
+      0 22px 42px -12px rgba(15, 23, 42, 0.30),
+      0 6px 16px -2px rgba(109, 40, 217, 0.14);
+  }
+}
+
+.kb-editorial-card:active {
+  transform: scale(0.988) translateZ(0);
+}
+
+html.dark .kb-editorial-card {
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 20px 42px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* Layer 1: Full-card color-adaptive blurred ambient base from the item's own photo (GPU-promoted for 120fps scroll) */
+.kb-editorial-ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(20px) saturate(175%) brightness(0.54) contrast(1.06);
+  transform: scale(1.22) translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* Layer 2: Crystal-clear top product stage that feathers seamlessly into the blurred base */
+.kb-editorial-photo-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.45) 85%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.45) 85%, transparent 100%);
+}
+
+.kb-editorial-photo-top:not(.kb-card-gallery) {
+  pointer-events: none;
+}
+
+.kb-card-gallery {
+  touch-action: pan-y;
+  z-index: 6;
+}
+
+.kb-card-photo-track,
+.kb-gallery-track,
+.kb-zoom-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  direction: ltr !important;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kb-card-photo-track.is-dragging,
+.kb-gallery-track.is-dragging,
+.kb-zoom-track.is-dragging {
+  transition: none !important;
+}
+
+.kb-card-photo-slide,
+.kb-gallery-slide,
+.kb-zoom-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.kb-zoom-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.kb-gallery-viewport {
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.kb-gallery-viewport:active {
+  cursor: grabbing;
+}
+
+.kb-zoom-viewport {
+  touch-action: none;
+  cursor: grab;
+}
+
+.kb-zoom-viewport:active {
+  cursor: grabbing;
+}
+
+/* Layer 3: Smooth readability scrim so white typography & white CTA pop even on white studio photos */
+.kb-editorial-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 24, 0) 32%,
+    rgba(10, 14, 24, 0.22) 48%,
+    rgba(10, 14, 24, 0.56) 70%,
+    rgba(10, 14, 24, 0.78) 100%
+  );
+}
+
+/* Signature Pure-White Pill Action Button ("Reserve"-style capsule in both Light & Night themes) */
+.kb-editorial-btn {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 0 !important;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.28);
+}
+
+.kb-editorial-btn:hover {
+  background: #F8FAFC !important;
+}
+
+/* Timer Tiles Inside Editorial Card:
+   Upcoming (دەمێ ئاگەهداریێ) = Simple Neutral Frosted Glass (ZERO Blue!)
+   Live (>10m) = Emerald Green (کەسک)
+   10m..3m = Vivid Orange (پرتەقالی)
+   <=3m = Urgent Crimson Red (سۆر) */
+.kb-card-timer .bb-time-sq {
+  width: 33px;
+  height: 29px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.kb-card-timer .bb-time-lbl,
+html.dark .kb-card-timer .bb-time-lbl {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.kb-card-timer .bb-time-group.is-upcoming .bb-time-sq {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.kb-card-timer .bb-time-group.is-upcoming .bb-time-lbl,
+html.dark .kb-card-timer .bb-time-group.is-upcoming .bb-time-lbl {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.kb-card-timer .bb-time-group.is-live .bb-time-sq {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 10px -2px rgba(5, 150, 105, 0.40);
+}
+
+.kb-card-timer .bb-time-group.is-live .bb-time-lbl,
+html.dark .kb-card-timer .bb-time-group.is-live .bb-time-lbl {
+  color: #A7F3D0;
+}
+
+.kb-card-timer .bb-time-group.is-warning .bb-time-sq {
+  background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.kb-card-timer .bb-time-group.is-warning .bb-time-lbl,
+html.dark .kb-card-timer .bb-time-group.is-warning .bb-time-lbl {
+  color: #FED7AA;
+}
+
+.kb-card-timer .bb-time-group.is-urgent .bb-time-sq {
+  background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+  border-color: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.kb-card-timer .bb-time-group.is-urgent .bb-time-lbl,
+html.dark .kb-card-timer .bb-time-group.is-urgent .bb-time-lbl {
+  color: #FECDD3;
+}
+
+/* Clean Product Photo Stage (Seamless in Light & Night Mode) */
+.kb-img-frame {
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  border: 1px solid rgba(15, 23, 42, 0.045);
+}
+
+/* Eye-Catching Auction Price + Crossed-Out Real Price Showcase */
+.kb-price-box {
+  background: linear-gradient(135deg, #F6F3FF 0%, #FCFAFF 100%);
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  border-radius: 15px;
+  padding: 7px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.kb-price-main {
+  color: #5B21B6;
+}
+
+.kb-real-strike {
+  color: #E11D48;
+  text-decoration: line-through;
+  text-decoration-color: rgba(225, 29, 72, 0.82);
+  text-decoration-thickness: 1.5px;
+}
+
+.kb-detail-price-card {
+  background: linear-gradient(135deg, #F6F3FF 0%, #FFFFFF 100%);
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 20px -8px rgba(109, 40, 217, 0.12);
+}
+
+/* Clean Floating Bottom Tab Bar on Mobile */
+@media (max-width: 1023px) {
+  #mobileBottomNav {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 5px 6px !important;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow:
+      0 12px 34px -8px rgba(15, 23, 42, 0.16),
+      0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+
+  #mobileBottomNav [data-mobile-tab] {
+    border-radius: 18px !important;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #6D28D9 !important;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.11);
+}
+
+.kb-unit-box input:focus {
+  box-shadow: none !important;
+}
+
+.kb-unit-box:focus-within {
+  border-color: #6D28D9 !important;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.11);
+}
+
+html.dark .kb-unit-box:focus-within {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(167, 139, 250, 0.65) !important;
+  box-shadow: 0 0 0 3.5px rgba(139, 92, 246, 0.2);
+}
+
+/* Rich Royal-Violet Primary Buttons */
+.bg-brand-600 {
+  background: linear-gradient(180deg, #8344F6 0%, #6D28D9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 16px -4px rgba(109, 40, 217, 0.38);
+}
+
+.bg-brand-600:hover {
+  background: linear-gradient(180deg, #7434E8 0%, #5B21B6 100%);
+}
+
+/* Jewel-Deep Royal Amethyst & Midnight Indigo Hero Banner */
+#heroCarousel {
+  border-radius: 24px;
+  background:
+    radial-gradient(80% 120% at 14% 8%, rgba(167, 139, 250, 0.30) 0%, transparent 56%),
+    radial-gradient(65% 110% at 92% 95%, rgba(16, 185, 129, 0.17) 0%, transparent 55%),
+    linear-gradient(135deg, #100926 0%, #2B126E 52%, #5B21B6 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 18px 40px -12px rgba(43, 18, 110, 0.38);
+}
+
+/* Clean Crisp Modal Backdrop & Pure White Modal Sheets (120fps GPU Scrim, Zero Blur Lag!) */
+#auctionDetailModal,
+#notificationsModal,
+#supportChatModal,
+#cashReceiptModal,
+#adminAuctionModal,
+#secretGateModal,
+#installAppModal,
+#legalModal,
+#deleteAccountModal,
+#stickerPrintModal {
+  background-color: rgba(15, 23, 42, 0.52) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: opacity;
+}
+
+#auctionDetailModal > div,
+#adminAuctionModal > div,
+#notificationsModal > div,
+#supportChatModal > div,
+#cashReceiptModal > div,
+#secretGateModal > div,
+#installAppModal > div,
+#legalModal > div,
+#deleteAccountModal > div {
+  background: #FFFFFF !important;
+  border: 1px solid #EAECF2 !important;
+  box-shadow: 0 24px 56px -12px rgba(15, 23, 42, 0.28) !important;
+}
+
+.kb-sheet-grabber {
+  width: 38px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #CBD5E1;
+  margin: 0 auto 8px;
+}
+
+/* ========================================================================== */
+/* LUXURY MIDNIGHT-OLED NIGHT THEME (html.dark — ZERO WHITE LEAKS!)           */
+/* ========================================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #070A12;
+  background-image:
+    radial-gradient(960px 420px at 50% -70px, rgba(139, 92, 246, 0.22), transparent 68%),
+    radial-gradient(700px 320px at 85% 15%, rgba(59, 130, 246, 0.07), transparent 65%);
+  background-repeat: no-repeat;
+  color: #F1F5F9;
+}
+
+html.dark .kb-search-pill {
+  background: #13192B;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 24px -6px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .kb-img-frame {
+  background: linear-gradient(180deg, #182036 0%, #121829 100%);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+html.dark .kb-price-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.20) 0%, rgba(79, 70, 229, 0.08) 100%);
+  border-color: rgba(167, 139, 250, 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+html.dark .kb-price-main {
+  color: #EDE9FE !important;
+}
+
+html.dark .kb-real-strike {
+  color: #FB7185 !important;
+  text-decoration-color: rgba(251, 113, 133, 0.88);
+}
+
+html.dark .kb-detail-price-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18) 0%, rgba(19, 25, 43, 0.95) 100%);
+  border-color: rgba(167, 139, 250, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+html.dark #authScreen {
+  background: radial-gradient(760px circle at 50% 0%, rgba(124, 58, 237, 0.19) 0%, rgba(7, 10, 18, 0) 70%), #070A12 !important;
+}
+
+html.dark .bb-card {
+  background: #111625;
+  border-color: rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -6px rgba(0, 0, 0, 0.65);
+}
+
+html.dark .bb-card-hover:hover {
+  border-color: rgba(167, 139, 250, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 16px 36px -8px rgba(124, 58, 237, 0.24),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .bb-glass {
+  background: rgba(11, 15, 26, 0.88);
+  border-color: rgba(255, 255, 255, 0.085) !important;
+  box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 1023px) {
+  html.dark #mobileBottomNav {
+    background: rgba(16, 21, 35, 0.93);
+    border-color: rgba(255, 255, 255, 0.11) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 18px 40px -8px rgba(0, 0, 0, 0.78);
+  }
+}
+
+html.dark .bg-white:not(#printableStickerCard),
+html.dark .bg-white\/90 {
+  background-color: #13192B !important;
+}
+
+html.dark .from-brand-50.to-white {
+  background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(17, 22, 37, 0.96) 100%) !important;
+}
+
+html.dark .bg-ink-900,
+html.dark button.bg-ink-900 {
+  background-color: #232C45 !important;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #F8FAFC !important;
+}
+
+html.dark button.bg-ink-900:hover {
+  background-color: #2D3856 !important;
+}
+
+/* Keep Physical Thermal Barcode Sticker Preview Pure High-Contrast Black-on-White in Night Mode */
+html.dark #printableStickerCard,
+html.dark #printableStickerCard .bg-white {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+html.dark #printableStickerCard .text-ink-900 {
+  color: #0F172A !important;
+}
+
+html.dark #printableStickerCard .bg-ink-900 {
+  background-color: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-\[\#F8FAFC\]:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.dark .hover\:bg-slate-200\/70:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .hover\:bg-brand-50:hover,
+html.dark .hover\:bg-brand-100:hover {
+  background-color: rgba(139, 92, 246, 0.22) !important;
+}
+
+html.dark .focus\:bg-white:focus,
+html.dark .focus-within\:bg-white:focus-within {
+  background-color: #1E2740 !important;
+}
+
+html.dark #headerLangMenu,
+html.dark #homeCategoryMenu,
+html.dark #adminRevYearMenu {
+  background: #151C2F !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.75) !important;
+}
+
+html.dark #auctionDetailModal,
+html.dark #notificationsModal,
+html.dark #supportChatModal,
+html.dark #cashReceiptModal,
+html.dark #adminAuctionModal,
+html.dark #secretGateModal,
+html.dark #installAppModal,
+html.dark #legalModal,
+html.dark #deleteAccountModal,
+html.dark #stickerPrintModal {
+  background-color: rgba(2, 4, 10, 0.76) !important;
+}
+
+html.dark #auctionDetailModal > div,
+html.dark #adminAuctionModal > div,
+html.dark #notificationsModal > div,
+html.dark #supportChatModal > div,
+html.dark #cashReceiptModal > div,
+html.dark #secretGateModal > div,
+html.dark #installAppModal > div,
+html.dark #legalModal > div,
+html.dark #deleteAccountModal > div {
+  background: #111625 !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 26px 64px -12px rgba(0, 0, 0, 0.82) !important;
+}
+
+html.dark .kb-sheet-grabber {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+html.dark :not(#printableStickerCard) > .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#F4F5F9\],
+html.dark .bg-\[\#F6F7FB\],
+html.dark .bg-\[\#F1F5F9\],
+html.dark .bg-\[\#F2F4F8\] {
+  background-color: #182034 !important;
+}
+
+html.dark .bg-\[\#CBD5E1\] {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html.dark input.bg-\[\#F8FAFC\]:focus,
+html.dark select.bg-\[\#F8FAFC\]:focus,
+html.dark textarea.bg-\[\#F8FAFC\]:focus {
+  background-color: #1E2740 !important;
+  border-color: rgba(167, 139, 250, 0.68) !important;
+  box-shadow: 0 0 0 3.5px rgba(139, 92, 246, 0.22);
+}
+
+html.dark .border-\[\#EAECF2\],
+html.dark .border-\[\#E5E7F0\],
+html.dark .border-\[\#E8ECF2\],
+html.dark .border-\[\#E2E8F0\],
+html.dark .border-\[\#EAECEF\],
+html.dark .border-\[\#F1F5F9\],
+html.dark .border-\[\#CBD5E1\],
+html.dark .border-black\/\[0\.06\],
+html.dark .border-black\/\[0\.05\] {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+html.dark .text-ink-900,
+html.dark .text-ink-800 {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-ink-700,
+html.dark .text-ink-600,
+html.dark .text-ink-500 {
+  color: #94A3B8 !important;
+}
+
+html.dark .text-ink-400 {
+  color: #64748B !important;
+}
+
+html.dark .text-brand-700,
+html.dark .text-brand-600 {
+  color: #C4B5FD !important;
+}
+
+html.dark .bg-brand-50,
+html.dark .bg-brand-50\/90,
+html.dark .bg-brand-50\/80,
+html.dark .bg-brand-50\/75,
+html.dark .bg-brand-50\/70,
+html.dark .bg-brand-50\/30 {
+  background-color: rgba(139, 92, 246, 0.18) !important;
+}
+
+html.dark .bg-brand-100 {
+  background-color: rgba(139, 92, 246, 0.26) !important;
+}
+
+html.dark .border-brand-100,
+html.dark .border-brand-200,
+html.dark .border-brand-200\/80,
+html.dark .border-brand-200\/70,
+html.dark .border-brand-300 {
+  border-color: rgba(167, 139, 250, 0.30) !important;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+}
+
+html.dark .text-emerald-800,
+html.dark .text-emerald-700,
+html.dark .text-emerald-600 {
+  color: #34D399 !important;
+}
+
+html.dark .border-emerald-200,
+html.dark .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+}
+
+html.dark .text-amber-900,
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+  color: #FBBF24 !important;
+}
+
+html.dark .border-amber-200,
+html.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+html.dark .bg-sky-100 {
+  background-color: rgba(56, 189, 248, 0.18) !important;
+}
+
+html.dark .text-sky-800 {
+  color: #38BDF8 !important;
+}
+
+html.dark .border-sky-300 {
+  border-color: rgba(56, 189, 248, 0.28) !important;
+}
+
+.kb-support-banner {
+  background: linear-gradient(90deg, #F5F3FF 0%, #FFFFFF 100%);
+  border-color: #DDD6FE;
+}
+
+html.dark .kb-support-banner {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.20) 0%, #111625 100%) !important;
+  border-color: rgba(167, 139, 250, 0.28) !important;
+}
+
+html.dark .hover\:bg-slate-200\/70:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+html.dark .text-blue-700 {
+  color: #60A5FA !important;
+}
+
+html.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.30) !important;
+}
+
+html.dark .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.18) !important;
+}
+
+html.dark .text-purple-700 {
+  color: #C084FC !important;
+}
+
+html.dark .border-purple-200 {
+  border-color: rgba(168, 85, 247, 0.30) !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+}
+
+html.dark .text-rose-700,
+html.dark .text-rose-600 {
+  color: #FB7185 !important;
+}
+
+html.dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.28) !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #F1F5F9;
+}
+
+html.dark select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+html.dark select option {
+  background-color: #0F172A;
+  color: #F1F5F9;
+}
+
+html.dark .otp-box {
+  background: rgba(26, 34, 52, 0.75);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+}
+
+html.dark .otp-box:focus {
+  background: rgba(19, 25, 38, 0.92);
+  border-color: #8B5CF6;
+}
+
+html.dark .cd-unit {
+  background: rgba(26, 34, 52, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html.dark .cd-unit-urgent {
+  background: rgba(153, 27, 27, 0.85);
+  border-color: #EF4444;
+}
+
+.safe-bottom-nav {
+  padding-bottom: calc(0.45rem + env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* OTP Digit Boxes */
+.otp-box {
+  width: 44px;
+  height: 52px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #0F172A;
+  transition: all 0.15s ease;
+}
+
+@media (min-width: 400px) {
+  .otp-box {
+    width: 50px;
+    height: 56px;
+  }
+}
+
+.otp-box:focus {
+  border-color: #6D28D9;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.14);
+}
+
+.cd-unit {
+  min-width: 50px;
+  padding: 6px 6px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.cd-unit-urgent {
+  background: rgba(220, 38, 38, 0.9);
+}
+
+.drop-zone-active {
+  border-color: #6D28D9 !important;
+  background-color: rgba(245, 243, 255, 0.7) !important;
+}
+
+/* ========================================================================== */
+/* 120FPS FULL-FRAME MOTION ENGINE (HERO TRACK, SHEETS, POPOVERS, VIEWS)      */
+/* ========================================================================== */
+.kb-hero-track {
+  display: flex;
+  width: 100%;
+  direction: ltr !important;
+  align-items: center;
+  will-change: transform;
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kb-hero-track.no-anim {
+  transition: none !important;
+}
+
+.kb-hero-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding-inline: 6px;
+  overflow: hidden;
+}
+
+.kb-hero-dot {
+  height: 6px;
+  border-radius: 9999px;
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.36s ease,
+              transform 0.2s ease;
+}
+
+@keyframes kbBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kbBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUpSheet {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slideDownSheetOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.98);
+  }
+}
+
+@keyframes slideUpSheetMobile {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideDownSheetMobile {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.kb-modal-enter {
+  animation: kbBackdropIn 0.2s ease-out both;
+}
+
+.kb-modal-enter > div {
+  animation: slideUpSheet 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.kb-modal-leave {
+  animation: kbBackdropOut 0.19s ease-in both;
+  pointer-events: none !important;
+}
+
+.kb-modal-leave > div {
+  animation: slideDownSheetOut 0.19s cubic-bezier(0.32, 0, 0.67, 0) both;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 639px) {
+  #auctionDetailModal.kb-modal-enter > div,
+  #notificationsModal.kb-modal-enter > div,
+  #supportChatModal.kb-modal-enter > div,
+  #adminAuctionModal.kb-modal-enter > div,
+  #legalModal.kb-modal-enter > div {
+    animation: slideUpSheetMobile 0.26s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  #auctionDetailModal.kb-modal-leave > div,
+  #notificationsModal.kb-modal-leave > div,
+  #supportChatModal.kb-modal-leave > div,
+  #adminAuctionModal.kb-modal-leave > div,
+  #legalModal.kb-modal-leave > div {
+    animation: slideDownSheetMobile 0.19s cubic-bezier(0.32, 0, 0.67, 0) both !important;
+  }
+}
+
+@keyframes kbPopoverIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes kbPopoverOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -5px, 0) scale(0.97);
+  }
+}
+
+.kb-popover-enter {
+  transform-origin: top;
+  animation: kbPopoverIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.kb-popover-leave {
+  transform-origin: top;
+  animation: kbPopoverOut 0.13s ease-in both;
+  pointer-events: none !important;
+}
+
+@keyframes kbViewGlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kb-view-enter {
+  animation: kbViewGlide 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes kbSubviewGlide {
+  from {
+    opacity: 0.3;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kb-subview-enter {
+  animation: kbSubviewGlide 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes kbPhotoSwap {
+  from {
+    opacity: 0.42;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kb-photo-swap {
+  animation: kbPhotoSwap 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+button,
+article.bb-card {
+  touch-action: manipulation;
+}
+
+button {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              box-shadow 0.18s ease,
+              opacity 0.18s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.972);
+}
+
+article.bb-card:active {
+  transform: scale(0.99);
+}
+
+#auctionDetailBody,
+#notificationsList,
+#supportMessagesList,
+#adminSupportChatScroll,
+#homeCategoryMenu {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+#auctionDetailModal,
+#notificationsModal,
+#supportChatModal,
+#adminAuctionModal,
+#legalModal,
+#cashReceiptModal,
+#stickerPrintModal,
+#installAppModal,
+#secretGateModal,
+#deleteAccountModal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#imageZoomModal {
+  background-color: rgba(5, 7, 15, 0.95) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#imageZoomModal.kb-modal-enter > div,
+#imageZoomModal.kb-modal-leave > div {
+  animation: none !important;
+}
+
+.kb-zoom-img {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.kb-zoom-img.is-zoomed {
+  transform: scale(1.9) translateZ(0);
+  cursor: zoom-out;
+}
+
+@keyframes slideDownBanner {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseLive {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes bidFlash {
+  0% {
+    background-color: rgba(16, 185, 129, 0.24);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.sheet-in {
+  animation: slideUpSheet 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.banner-in {
+  animation: slideDownBanner 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.live-dot {
+  animation: pulseLive 1.4s infinite ease-in-out;
+}
+
+.bid-flash {
+  animation: bidFlash 0.7s ease-out;
+}
+
+.step-line {
+  height: 3px;
+  flex: 1;
+  border-radius: 99px;
+}
+
+/* Physical Thermal / Package Sticker Print Support (100x150mm 4x6" Thermal Label Standard!) */
+@media print {
+  @page {
+    size: 100mm 150mm;
+    margin: 4mm;
+  }
+  body::before {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #stickerPrintModal,
+  #stickerPrintModal #printableStickerCard,
+  #stickerPrintModal #printableStickerCard * {
+    visibility: visible !important;
+  }
+  #stickerPrintModal {
+    position: fixed !important;
+    inset: 0 !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+  }
+  #printableStickerCard {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 2px solid #000000 !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    margin: 8px auto !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   CLEAN, MINIMALIST KURD BID ROUNDED SQUARE TIMER TILES (v58)
+   ============================================================================ */
+.bb-time-group {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bb-time-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Base & Upcoming Timer Tiles (Simple Clean Neutral — ZERO Blue!): */
+.bb-time-sq {
+  width: 36px;
+  height: 35px;
+  border-radius: 10.5px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark .bb-time-sq,
+html.dark .bb-time-group.is-upcoming .bb-time-sq {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+  box-shadow: none;
+}
+
+/* Upcoming Reminder State (دەمێ ئاگەهداریێ — Simple Neutral, No Blue!) */
+.bb-time-group.is-upcoming .bb-time-sq {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.bb-time-group.is-upcoming .bb-time-lbl {
+  color: #64748B;
+}
+
+html.dark .bb-time-group.is-upcoming .bb-time-lbl {
+  color: #94A3B8;
+}
+
+/* Live Started State (> 10m Remaining): Crisp Emerald Green (کەسک) */
+.bb-time-group.is-live .bb-time-sq {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 11px -2px rgba(5, 150, 105, 0.36);
+}
+
+.bb-time-group.is-live .bb-time-lbl {
+  color: #059669;
+}
+
+html.dark .bb-time-group.is-live .bb-time-lbl {
+  color: #34D399;
+}
+
+/* 10m -> 3m Left: Vivid Orange Warning (پرتەقالی) */
+.bb-time-group.is-warning .bb-time-sq {
+  background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 4px 12px -2px rgba(234, 88, 12, 0.42);
+}
+
+.bb-time-group.is-warning .bb-time-lbl {
+  color: #EA580C;
+}
+
+html.dark .bb-time-group.is-warning .bb-time-lbl {
+  color: #FB923C;
+}
+
+/* Final 3m -> 0s Left: Urgent Crimson Red (سوور — Pure GPU Opacity/Transform Pulse for 120fps) */
+@keyframes kbUrgentPulse {
+  0%, 100% {
+    transform: scale(1) translateZ(0);
+  }
+  50% {
+    transform: scale(1.035) translateZ(0);
+  }
+}
+
+.bb-time-group.is-urgent .bb-time-sq {
+  background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 4px 12px -2px rgba(225, 29, 72, 0.46);
+  will-change: transform;
+  animation: kbUrgentPulse 1.4s ease-in-out infinite;
+}
+
+.bb-time-group.is-urgent .bb-time-lbl {
+  color: #E11D48;
+}
+
+html.dark .bb-time-group.is-urgent .bb-time-lbl {
+  color: #FB7185;
+}
+
+.bb-time-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94A3B8;
+  margin-top: 3px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+html.dark .bb-time-lbl {
+  color: #94A3B8;
+}

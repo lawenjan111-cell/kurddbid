@@ -1,0 +1,36 @@
+workflows:
+  ios-direct-ipa:
+    name: Build Standalone Kurd-Bid.ipa (Direct Install — No App Store Upload)
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install Capacitor & CocoaPods
+        script: |
+          npm ci || npm install
+          cd ios/App
+          pod install
+      - name: Compile ARM64 & Package Standalone Kurd-Bid.ipa
+        script: |
+          cd ios/App
+          xcodebuild clean build \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            ENABLE_USER_SCRIPT_SANDBOXING=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          mkdir -p "$CM_BUILD_DIR/output"
+          zip -qry "$CM_BUILD_DIR/output/Kurd-Bid.ipa" Payload
+    artifacts:
+      - output/Kurd-Bid.ipa

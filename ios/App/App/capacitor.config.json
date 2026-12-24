@@ -1,0 +1,25 @@
+{
+	"appId": "com.kurdbid.app",
+	"appName": "Kurd Bid",
+	"webDir": "www",
+	"bundledWebRuntime": false,
+	"server": {
+		"errorPath": "offline.html",
+		"cleartext": false,
+		"androidScheme": "https",
+		"iosScheme": "capacitor",
+		"allowNavigation": [
+			"kurdbid-app.pages.dev",
+			"*.pages.dev"
+		]
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 350,
+			"launchFadeOutDuration": 250,
+			"backgroundColor": "#0B061E",
+			"showSpinner": false
+		}
+	},
+	"packageClassList": []
+}

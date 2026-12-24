@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6D28D9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kurd Bid" />
+  <meta name="description" content="Kurd Bid — سەکۆیا مەزادا ڕاستەوخۆ ل کوردستان و عێراقێ ب گەهاندنا بەر دەرگەهی و پشکنینا فەرمی." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kurd Bid" />
+  <meta property="og:title" content="Kurd Bid — مەزادا ڕاستەوخۆ" />
+  <meta property="og:description" content="بەشداربە د مەزادا ڕاستەوخۆ دا و کەلوپەلێن ئۆریجیناڵ ب باشترین نرخ ببە!" />
+  <meta property="og:image" content="./assets/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <title>Kurd Bid — مەزادا ڕاستەوخۆ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Tone.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#F5F3FF',
+              100: '#EDE9FE',
+              200: '#DDD6FE',
+              300: '#C4B5FD',
+              500: '#7C3AED',
+              600: '#6D28D9',
+              700: '#5B21B6',
+              900: '#3B0764'
+            },
+            ink: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+              600: '#475569',
+              500: '#64748B',
+              400: '#94A3B8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./assets/styles.css?v=74" />
+
+  <!-- MINIMALIST APPLE iOS 27 LIQUID-GLASS MOTION SPLASH (LOGO + KURD BID ONLY) -->
+  <style id="kbSplashCriticalStyles">
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./assets/fonts/Vazirmatn-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    #kbSplashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(125% 95% at 50% 28%, #190D3A 0%, #090617 54%, #04030B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    #kbSplashScreen.kb-splash-hide {
+      opacity: 0;
+      transform: scale(1.075);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    /* Soft Ambient Liquid Caustic Glow */
+    .kb-sp-caustic {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(99, 102, 241, 0.12) 45%, transparent 72%);
+      filter: blur(54px);
+      pointer-events: none;
+      animation: kbCausticBreathe 3.2s ease-in-out infinite alternate;
+    }
+
+    .kb-sp-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    /* Outer iOS 27 Liquid Glass Halo Cushion */
+    .kb-sp-emblem-wrap {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kb-sp-glass-shell {
+      position: absolute;
+      inset: 8px;
+      border-radius: 40px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 2px rgba(139, 92, 246, 0.18),
+        0 24px 60px rgba(88, 28, 135, 0.45);
+      opacity: 0;
+      transform: scale(0.72);
+      animation: kbShellReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+    }
+
+    /* Ultra-Fine Silk SVG Light Ring */
+    .kb-sp-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .kb-sp-ring-stroke {
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transform-origin: 73px 73px;
+      animation: kbRingTrace 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+    }
+
+    /* Translucent Liquid Glass Ripple Waves on Gavel Strike */
+    .kb-sp-ripple {
+      position: absolute;
+      width: 104px;
+      height: 104px;
+      border-radius: 33px;
+      border: 1.5px solid rgba(221, 214, 254, 0.62);
+      box-shadow: 0 0 24px rgba(167, 139, 250, 0.35);
+      opacity: 0;
+      transform: scale(0.84);
+      pointer-events: none;
+      animation: kbGlassRipple 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.54s forwards;
+    }
+
+    .kb-sp-ripple-2 {
+      border-width: 1px;
+      border-color: rgba(196, 181, 253, 0.36);
+      animation-delay: 0.66s;
+      animation-duration: 1.2s;
+    }
+
+    /* Inner Sculpted Liquid Amethyst Prism Logo */
+    .kb-sp-jewel {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #9B6BFF 0%, #7C3AED 48%, #4C1D95 100%);
+      box-shadow:
+        inset 0 2px 1.5px rgba(255, 255, 255, 0.52),
+        inset 0 -2px 6px rgba(29, 7, 70, 0.55),
+        0 14px 36px rgba(109, 40, 217, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.6);
+      animation: kbJewelSpring 0.68s cubic-bezier(0.22, 1.32, 0.36, 1) 0.06s forwards,
+                 kbJewelPulseImpact 0.36s ease-out 0.54s;
+    }
+
+    /* Specular Glass Light Glint Across Logo */
+    .kb-sp-jewel::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -130%;
+      width: 70%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.46) 50%, transparent 100%);
+      transform: rotate(25deg);
+      animation: kbGlassGlint 1.1s cubic-bezier(0.19, 1, 0.22, 1) 0.58s forwards;
+      pointer-events: none;
+    }
+
+    .kb-sp-gavel-svg {
+      width: 66px;
+      height: 66px;
+      overflow: visible;
+    }
+
+    .kb-sp-anvil {
+      opacity: 0;
+      transform: translateY(8px);
+      transform-origin: 45px 75px;
+      animation: kbAnvilIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards,
+                 kbAnvilRecoil 0.32s ease-out 0.54s;
+    }
+
+    .kb-sp-hammer {
+      opacity: 0;
+      transform-origin: 58px 63px;
+      animation: kbHammerSwing 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+    }
+
+    .kb-sp-flare {
+      opacity: 0;
+      transform-origin: 40px 68px;
+      animation: kbFlarePop 0.48s ease-out 0.54s forwards;
+    }
+
+    /* PURE MINIMALIST KINETIC MOTION WORDMARK ("Kurd Bid" ONLY) */
+    .kb-sp-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      perspective: 600px;
+    }
+
+    .kb-sp-word {
+      display: inline-flex;
+      overflow: hidden;
+      padding: 2px 1px 6px;
+    }
+
+    .kb-sp-ch {
+      display: inline-block;
+      font-size: 38px;
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      opacity: 0;
+      transform: translateY(112%) rotateX(-42deg);
+      transform-origin: 50% 100%;
+      animation: kbLetterGlide 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(0.46s + var(--i) * 0.04s);
+    }
+
+    .kb-sp-ch-glass {
+      background: linear-gradient(110deg, #FFFFFF 0%, #DDD6FE 28%, #A78BFA 52%, #F3E8FF 78%, #FFFFFF 100%);
+      background-size: 230% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: kbLetterGlide 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                 kbGlassTextShimmer 2.2s ease-in-out 0.95s infinite;
+      animation-delay: calc(0.46s + var(--i) * 0.04s), 0.95s;
+    }
+
+    @keyframes kbCausticBreathe {
+      from { transform: scale(0.94); opacity: 0.72; }
+      to   { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes kbShellReveal {
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes kbRingTrace {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes kbJewelSpring {
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes kbJewelPulseImpact {
+      0%   { transform: scale(1); }
+      32%  { transform: scale(0.95); }
+      72%  { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    @keyframes kbGlassGlint {
+      to { left: 165%; }
+    }
+    @keyframes kbAnvilIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes kbAnvilRecoil {
+      0%   { transform: translateY(0) scaleX(1); }
+      35%  { transform: translateY(2px) scaleX(1.05); }
+      100% { transform: translateY(0) scaleX(1); }
+    }
+    @keyframes kbHammerSwing {
+      0%   { opacity: 0; transform: rotate(28deg) scale(0.84); }
+      46%  { opacity: 1; transform: rotate(20deg) scale(1.02); }
+      76%  { opacity: 1; transform: rotate(-34deg) scale(1); }
+      90%  { opacity: 1; transform: rotate(-27deg) scale(1); }
+      100% { opacity: 1; transform: rotate(-31deg) scale(1); }
+    }
+    @keyframes kbFlarePop {
+      0%   { opacity: 0; transform: scale(0.3); }
+      30%  { opacity: 0.95; transform: scale(1.25); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+    @keyframes kbGlassRipple {
+      0%   { opacity: 0.78; transform: scale(0.86); }
+      100% { opacity: 0; transform: scale(1.95); }
+    }
+    @keyframes kbLetterGlide {
+      to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+    }
+    @keyframes kbGlassTextShimmer {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #kbSplashScreen *, #kbSplashScreen *::after {
+        animation-duration: 0.15s !important;
+        animation-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen pb-28 lg:pb-10 selection:bg-brand-100 selection:text-brand-700">
+
+  <!-- ======================================================== -->
+  <!-- MINIMALIST LIQUID-GLASS MOTION SPLASH (LOGO + NAME ONLY) -->
+  <!-- ======================================================== -->
+  <div id="kbSplashScreen" role="status" aria-label="Kurd Bid">
+    <div class="kb-sp-caustic"></div>
+
+    <div class="kb-sp-stage">
+      <div class="kb-sp-emblem-wrap">
+        <div class="kb-sp-glass-shell"></div>
+        <div class="kb-sp-ripple"></div>
+        <div class="kb-sp-ripple kb-sp-ripple-2"></div>
+
+        <svg class="kb-sp-ring-svg" viewBox="0 0 146 146" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="kbLiquidRingGrad" x1="16" y1="10" x2="130" y2="136" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.75)" />
+              <stop offset="50%" stop-color="rgba(167,139,250,0.45)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0.12)" />
+            </linearGradient>
+          </defs>
+          <rect class="kb-sp-ring-stroke" x="8" y="8" width="130" height="130" rx="40"
+            stroke="url(#kbLiquidRingGrad)" stroke-width="1.35" />
+        </svg>
+
+        <div class="kb-sp-jewel">
+          <svg class="kb-sp-gavel-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <g class="kb-sp-anvil">
+              <rect x="18" y="73" width="54" height="9.5" rx="4.75" fill="#F5F3FF" />
+              <rect x="24" y="70" width="42" height="3.5" rx="1.75" fill="rgba(255,255,255,0.75)" />
+            </g>
+            <g class="kb-sp-flare">
+              <circle cx="40" cy="68" r="10" fill="rgba(255,255,255,0.48)" />
+            </g>
+            <g class="kb-sp-hammer">
+              <rect x="49" y="38" width="8.5" height="31" rx="4.25" fill="#FFFFFF" />
+              <rect x="31" y="20" width="42" height="20" rx="5" fill="#FFFFFF" />
+              <rect x="26" y="17" width="8.5" height="26" rx="3.5" fill="#EDE9FE" />
+              <rect x="70" y="17" width="8.5" height="26" rx="3.5" fill="#DDD6FE" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kb-sp-title-row" aria-label="Kurd Bid">
+        <span class="kb-sp-word">
+          <span class="kb-sp-ch" style="--i:0">K</span><span class="kb-sp-ch" style="--i:1">u</span><span class="kb-sp-ch" style="--i:2">r</span><span class="kb-sp-ch" style="--i:3">d</span>
+        </span>
+        <span class="kb-sp-word">
+          <span class="kb-sp-ch kb-sp-ch-glass" style="--i:4">B</span><span class="kb-sp-ch kb-sp-ch-glass" style="--i:5">i</span><span class="kb-sp-ch kb-sp-ch-glass" style="--i:6">d</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var splash = document.getElementById('kbSplashScreen');
+      if (!splash) return;
+      if (window.location.hash && window.location.hash.indexOf('access_token=') !== -1) {
+        splash.remove();
+        return;
+      }
+      var closed = false;
+      var startTs = performance.now();
+      function dismissSplash() {
+        if (closed) return;
+        closed = true;
+        splash.classList.add('kb-splash-hide');
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 620);
+      }
+      splash.addEventListener('click', function () {
+        if (performance.now() - startTs > 750) dismissSplash();
+      });
+      setTimeout(dismissSplash, 2050);
+    })();
+  </script>
+
+  <!-- SIMULATED INCOMING +964 SMS VERIFICATION BANNER -->
+  <div id="smsBannerArea"
+    class="fixed top-3 inset-x-0 z-[95] px-4 flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastArea"
+    class="fixed bottom-24 lg:bottom-6 inset-x-0 z-[90] px-4 flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <!-- ======================================================== -->
+  <!-- AUTH SCREEN (KURD BID APP STORE SIGN IN / CREATE ACCOUNT) -->
+  <!-- ======================================================== -->
+  <div id="authScreen"
+    class="min-h-screen flex flex-col justify-between py-5 px-4 sm:px-6 bg-gradient-to-b from-brand-50/80 via-[#F4F5F9] to-[#F4F5F9]">
+    <div class="max-w-md w-full mx-auto space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div onclick="handleSecretLogoTap()" class="flex items-center gap-2.5 select-none">
+          <img src="./assets/icons/icon-192.png" alt="Kurd Bid" class="w-10 h-10 rounded-2xl shadow-sm shrink-0" />
+          <div>
+            <span class="font-display font-black text-xl tracking-tight text-ink-900 block leading-tight">
+              Kurd <span class="text-brand-600">Bid</span>
+            </span>
+            <span class="block text-[11px] font-semibold text-ink-600" data-i18n="brandTagline">مەزادا ڕاستەوخۆ</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="toggleThemeMode()"
+            class="w-9 h-9 rounded-xl bg-white border border-[#E8ECF2] text-ink-800 flex items-center justify-center shadow-sm transition"
+            aria-label="Theme">
+            <i id="authThemeIcon" class="ph-fill ph-moon-stars text-brand-600 text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-white border border-[#E8ECF2] shadow-sm">
+        <button type="button" onclick="setLanguage('ku_ba')" data-lang-btn="ku_ba"
+          class="min-h-[36px] rounded-xl text-xs font-extrabold transition">بادینی</button>
+        <button type="button" onclick="setLanguage('ku_so')" data-lang-btn="ku_so"
+          class="min-h-[36px] rounded-xl text-xs font-extrabold transition">سۆرانی</button>
+        <button type="button" onclick="setLanguage('ar')" data-lang-btn="ar"
+          class="min-h-[36px] rounded-xl text-xs font-extrabold transition">العربية</button>
+        <button type="button" onclick="setLanguage('en')" data-lang-btn="en"
+          class="min-h-[36px] rounded-xl text-xs font-extrabold transition">EN</button>
+      </div>
+    </div>
+
+    <div class="max-w-md w-full mx-auto my-4 space-y-4">
+      <div class="text-center space-y-1 px-2">
+        <h1 class="font-display font-black text-2xl text-ink-900" data-i18n="authWelcomeTitle">ب خێر هاتی بۆ Kurd
+          Bid</h1>
+        <p class="text-xs text-ink-600 leading-relaxed" data-i18n="authWelcomeSub">مەزادا ڕاستەوخۆ ل کوردستان و عێراقێ — پێشنیار بکە و ب باشترین نرخ ببە.</p>
+      </div>
+
+      <div class="bb-card p-5 sm:p-7 space-y-4">
+        <div id="authAlert"
+          class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
+          <i class="ph-fill ph-warning-circle text-base shrink-0"></i>
+          <span id="authAlertText"></span>
+        </div>
+
+        <!-- STEP A: SIGN IN / CREATE ACCOUNT -->
+        <div id="authMainStep" class="space-y-4">
+          <div class="grid grid-cols-2 p-1 rounded-2xl bg-[#F4F5F9] border border-[#E8ECF2]">
+            <button type="button" onclick="switchAuthMode('login')" id="authTab-login"
+              class="min-h-[42px] rounded-xl font-display font-extrabold text-sm bg-brand-600 text-white shadow-sm transition"
+              data-i18n="loginTab">چوونا ژوور</button>
+            <button type="button" onclick="switchAuthMode('signup')" id="authTab-signup"
+              class="min-h-[42px] rounded-xl font-display font-extrabold text-sm text-ink-600 hover:text-ink-900 transition"
+              data-i18n="signupTab">ئەکاونتێ نووی</button>
+          </div>
+
+          <div id="googleOAuthWrap" class="space-y-2">
+            <button type="button" id="googleSignInBtn" onclick="startGoogleSignIn('login')"
+              class="w-full min-h-[48px] px-4 rounded-2xl bg-white hover:bg-[#F8FAFC] active:scale-[0.99] border-2 border-[#E2E8F0] hover:border-brand-400 text-ink-900 font-display font-extrabold text-sm shadow-sm flex items-center justify-center gap-2.5 transition">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29a11.99 11.99 0 0 0 0 10.76l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span data-i18n="continueWithGoogleBtn">بەردەوام بە ب Google</span>
+            </button>
+            <p class="text-center text-[11px] font-bold text-emerald-700 flex items-center justify-center gap-1">
+              <i class="ph-fill ph-seal-check text-sm"></i>
+              <span data-i18n="googleFastHint">ب ١ کلیک بێ کۆد و بێ Spam بچۆ ژوور</span>
+            </p>
+          </div>
+
+          <div id="googleOAuthDivider" class="relative flex items-center py-0.5">
+            <div class="flex-grow border-t border-[#E8ECF2]"></div>
+            <span class="shrink-0 mx-3 text-[11px] font-bold text-ink-400" data-i18n="orDividerText">یان ب ئیمەیڵ و ژمارا مۆبایلێ</span>
+            <div class="flex-grow border-t border-[#E8ECF2]"></div>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1.5" data-i18n="loginIdLabel">ئیمەیڵ یان ژمارا مۆبایلێ
+                (+964)</label>
+              <div dir="ltr" class="relative">
+                <i class="ph-bold ph-envelope-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-600 text-lg"></i>
+                <input id="loginIdInput" type="text" dir="ltr" required
+                  data-i18n-placeholder="loginIdPlaceholder" placeholder="name@gmail.com یان 7501234567"
+                  class="w-full min-h-[48px] pl-10 pr-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-bold text-ink-900 transition text-left" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold text-ink-700" data-i18n="passwordLabel">پاسۆرد</label>
+                <button type="button" onclick="startForgotPassword()"
+                  class="text-xs font-bold text-brand-600 hover:text-brand-700" data-i18n="forgotPassBtn">پاسۆرد
+                  ژبیرکر؟</button>
+              </div>
+              <div dir="ltr" class="relative">
+                <i class="ph-bold ph-lock-key absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400 text-lg"></i>
+                <input id="loginPasswordInput" type="password" dir="ltr" required placeholder="••••••"
+                  class="w-full min-h-[48px] pl-10 pr-12 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-semibold text-ink-900 transition text-left" />
+                <button type="button" onclick="togglePassVisibility('loginPasswordInput', 'loginEyeIcon')"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl text-ink-400 hover:text-ink-900 flex items-center justify-center">
+                  <i id="loginEyeIcon" class="ph-bold ph-eye text-base"></i>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="rememberMeCheck" type="checkbox" checked class="w-4 h-4 accent-brand-600 rounded" />
+              <span class="text-xs font-semibold text-ink-600" data-i18n="rememberMeLabel">من ل بیر بهێلە</span>
+            </label>
+
+            <button type="submit" id="loginSubmitBtn"
+              class="w-full min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-display font-extrabold text-sm shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 transition disabled:opacity-60">
+              <span data-i18n="signInBtn">چوونا ژوور</span>
+              <i class="ph-bold ph-sign-in text-base"></i>
+            </button>
+          </form>
+
+          <form id="signupForm" onsubmit="handleSignupSubmit(event)" class="hidden space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="fullNameLabel">ناڤێ سیانی /
+                دروست</label>
+              <input id="signupNameInput" type="text" required data-i18n-placeholder="fullNamePlaceholder"
+                placeholder="نموونە: کاروان ئەحمەد"
+                class="w-full min-h-[44px] px-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-medium transition" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="emailLabel">ئیمەیڵ (بۆ کۆدێ پشتڕاستکرنێ OTP)</label>
+              <div dir="ltr" class="relative">
+                <i class="ph-bold ph-envelope-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-600 text-base"></i>
+                <input id="signupEmailInput" type="email" dir="ltr" required
+                  data-i18n-placeholder="emailPlaceholder" placeholder="name@gmail.com"
+                  class="w-full min-h-[44px] pl-10 pr-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-bold text-ink-900 transition text-left" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="cityLabel">پارێزگەهـ / باژێڕ</label>
+                <select id="signupCityInput"
+                  class="w-full h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-xs font-bold transition">
+                  <option value="Duhok">دهۆک — Duhok</option>
+                  <option value="Zakho">زاخۆ — Zakho</option>
+                  <option value="Erbil">هەولێر — Erbil</option>
+                  <option value="Sulaymaniyah">سلێمانی — Sulaymaniyah</option>
+                  <option value="Akre">ئاکرێ — Akre</option>
+                  <option value="Amedi">ئامێدی — Amedi</option>
+                  <option value="Semel">سێمێل — Semel</option>
+                  <option value="Kirkuk">کەرکووک — Kirkuk</option>
+                  <option value="Mosul">موسڵ — Mosul</option>
+                  <option value="Baghdad">بەغدا — Baghdad</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="phoneLabel">ژمارا مۆبایلێ
+                  (+964)</label>
+                <div dir="ltr"
+                  class="flex items-center min-h-[44px] rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus-within:border-brand-600 focus-within:bg-white overflow-hidden transition">
+                  <span
+                    class="px-2.5 py-2 bg-brand-50 text-brand-700 font-extrabold text-xs border-r border-[#E2E8F0] shrink-0 tabular-nums">+964</span>
+                  <input id="signupPhoneInput" type="tel" dir="ltr" inputmode="numeric" required
+                    oninput="cleanIraqPhoneInput(this)" placeholder="750 123 4567"
+                    class="w-full px-2.5 py-2 bg-transparent text-sm font-bold text-ink-900 tabular-nums text-left" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="addressLabel">ناڤونیشانێ گەهاندنێ
+                (تاخ و جادە)</label>
+              <input id="signupAddressInput" type="text" required data-i18n-placeholder="addressPlaceholder"
+                placeholder="نموونە: تاخێ ماڵتا، جادا سەرەکی"
+                class="w-full min-h-[44px] px-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-medium transition" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="passwordLabel">پاسۆرد</label>
+                <div dir="ltr" class="relative">
+                  <input id="signupPasswordInput" type="password" dir="ltr" required minlength="6" placeholder="••••••"
+                    class="w-full min-h-[44px] pl-3 pr-9 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-semibold text-left" />
+                  <button type="button" onclick="togglePassVisibility('signupPasswordInput', 'signupEye1')"
+                    class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-ink-400 hover:text-ink-900 flex items-center justify-center">
+                    <i id="signupEye1" class="ph-bold ph-eye text-base"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink-700 mb-1"
+                  data-i18n="confirmPasswordLabel">پشتڕاستکرن</label>
+                <div dir="ltr" class="relative">
+                  <input id="signupConfirmInput" type="password" dir="ltr" required minlength="6" placeholder="••••••"
+                    class="w-full min-h-[44px] pl-3 pr-9 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-semibold text-left" />
+                  <button type="button" onclick="togglePassVisibility('signupConfirmInput', 'signupEye2')"
+                    class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-ink-400 hover:text-ink-900 flex items-center justify-center">
+                    <i id="signupEye2" class="ph-bold ph-eye text-base"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2 pt-0.5">
+              <input id="signupTermsCheck" type="checkbox" checked
+                class="w-4 h-4 mt-0.5 accent-brand-600 rounded shrink-0 cursor-pointer" />
+              <div class="text-[11px] font-semibold text-ink-600 leading-relaxed">
+                <label for="signupTermsCheck" class="cursor-pointer select-none" data-i18n="termsAgreeLabel">ڕازیمە ب مەرجێن مەزادێ و یاسایێن گەهاندنێ.</label>
+                <button type="button" onclick="openLegalModal()" class="ms-1 font-extrabold text-brand-600 hover:underline" data-i18n="legalBtnLabel">مەرج و سیاسەتا تایبەتمەندیێ</button>
+              </div>
+            </div>
+
+            <button type="submit" id="signupSubmitBtn"
+              class="w-full min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-display font-extrabold text-sm shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 transition disabled:opacity-60">
+              <span data-i18n="createAccountBtn">چێکرنا هەژمارێ و هنارتنا کۆدی</span>
+              <i class="ph-bold ph-arrow-circle-right text-base"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP B: EMAIL OTP VERIFICATION -->
+        <div id="authOtpStep" class="hidden space-y-4">
+          <div class="text-center space-y-1.5">
+            <div
+              class="w-12 h-12 mx-auto rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-2xl">
+              <i class="ph-bold ph-envelope-open"></i>
+            </div>
+            <h2 class="font-display font-extrabold text-lg text-ink-900" data-i18n="otpTitle">پشتڕاستکرنا ئیمەیڵی ب کۆدێ OTP
+            </h2>
+            <p class="text-xs text-ink-600">
+              <span data-i18n="otpSentTo">کۆدێ پشتڕاستکرنێ هاتە هنارتن بۆ:</span>
+              <strong id="otpTargetLabel" class="text-brand-700 ltr-num block mt-0.5 text-sm"></strong>
+            </p>
+            <p class="text-[11px] font-semibold text-ink-600 bg-brand-50/70 border border-brand-100 rounded-xl px-3 py-2 leading-relaxed"
+              data-i18n="otpCheckInboxHint">تەماشەی Inbox یان Spam د ئیمەیڵێ خۆ (Gmail) دا بکە و کۆدێ گەهشتی ل خوارێ بنڤیسە.</p>
+          </div>
+          <div dir="ltr" id="otpInputsWrap">
+            <input id="otpCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10"
+              oninput="this.value = this.value.replace(/[^0-9٠-٩۰-۹]/g, '')"
+              data-i18n-placeholder="otpInputPlaceholder" placeholder="000000"
+              class="w-full h-[54px] px-4 rounded-2xl bg-[#F8FAFC] border-2 border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-center font-display font-black text-xl sm:text-2xl tracking-[0.35em] text-ink-900 tabular-nums transition" />
+          </div>
+          <button type="button" id="verifyOtpBtn" onclick="verifyOtpSubmit()"
+            class="w-full min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-display font-extrabold text-sm shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-60">
+            <i class="ph-bold ph-check-circle text-lg"></i>
+            <span data-i18n="verifyBtn">پشتڕاستکرن</span>
+          </button>
+          <div class="flex items-center justify-between text-xs pt-1">
+            <button type="button" onclick="backToAuthMain()"
+              class="font-bold text-ink-600 hover:text-ink-900 flex items-center gap-1">
+              <i class="ph-bold ph-arrow-u-up-left"></i>
+              <span data-i18n="backBtn">زڤڕین</span>
+            </button>
+            <button type="button" id="resendOtpBtn" onclick="resendCurrentOtp()"
+              class="font-bold text-brand-600 hover:text-brand-700 disabled:opacity-40" data-i18n="resendBtn">دووبارە
+              کۆدی بهنێرە</button>
+          </div>
+        </div>
+
+        <!-- STEP C: FORGOT -->
+        <div id="authForgotStep" class="hidden space-y-4">
+          <div class="space-y-1">
+            <h2 class="font-display font-extrabold text-lg text-ink-900" data-i18n="forgotTitle">ڤەگەڕاندنا پاسۆردێ
+            </h2>
+            <p class="text-xs text-ink-600" data-i18n="forgotDesc">ئیمەیڵێ خۆ یێ تۆمارکری بنڤیسە دا کۆدێ ڤەگەڕاندنێ بۆ تە
+              بهێتە هنارتن.</p>
+          </div>
+          <button type="button" onclick="startGoogleSignIn('forgot')"
+            class="w-full min-h-[48px] px-4 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-[#E2E8F0] hover:border-brand-400 text-ink-900 font-display font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2.5 transition">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29a11.99 11.99 0 0 0 0 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span data-i18n="googleResetBtn">پشتڕاستکرن ب Google و گوهۆڕینا پاسۆردێ</span>
+          </button>
+          <form onsubmit="handleForgotRequest(event)" class="space-y-3.5">
+            <div dir="ltr" class="relative">
+              <i class="ph-bold ph-envelope-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-600 text-lg"></i>
+              <input id="forgotEmailInput" type="email" dir="ltr" required placeholder="name@gmail.com"
+                class="w-full min-h-[48px] pl-10 pr-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-bold text-ink-900 text-left transition" />
+            </div>
+            <button type="submit" id="forgotSubmitBtn"
+              class="w-full min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-display font-extrabold text-sm transition disabled:opacity-60"
+              data-i18n="sendCodeBtn">هنارتنا کۆدی</button>
+            <button type="button" onclick="backToAuthMain()"
+              class="w-full min-h-[42px] rounded-2xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-700 font-bold text-xs transition"
+              data-i18n="backBtn">زڤڕین</button>
+          </form>
+        </div>
+
+        <!-- STEP D: RESET -->
+        <div id="authResetStep" class="hidden space-y-4">
+          <div class="space-y-1">
+            <h2 class="font-display font-extrabold text-lg text-ink-900" data-i18n="resetTitle">پاسۆردا نووی بنڤیسە
+            </h2>
+            <p class="text-xs text-ink-600" data-i18n="resetDesc">پاسۆردەکێ نووی هەلبژێرە (ل کێماسی ٦ پیت یان ژمارە).
+            </p>
+          </div>
+          <form onsubmit="handleResetPasswordSubmit(event)" class="space-y-3.5">
+            <div dir="ltr" class="relative">
+              <input id="resetNewPasswordInput" type="password" dir="ltr" required minlength="6" placeholder="••••••"
+                class="w-full min-h-[48px] pl-4 pr-11 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-semibold text-left" />
+              <button type="button" onclick="togglePassVisibility('resetNewPasswordInput', 'resetEyeIcon')"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl text-ink-400 hover:text-ink-900 flex items-center justify-center">
+                <i id="resetEyeIcon" class="ph-bold ph-eye text-base"></i>
+              </button>
+            </div>
+            <button type="submit"
+              class="w-full min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-display font-extrabold text-sm transition"
+              data-i18n="savePassBtn">تۆمارکرنا پاسۆردێ</button>
+          </form>
+        </div>
+
+        <!-- STEP E: COMPLETE DELIVERY PROFILE AFTER 1-CLICK GOOGLE VERIFICATION -->
+        <div id="authGoogleCompleteStep" class="hidden space-y-3.5">
+          <div class="space-y-1.5 text-center">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+              <i class="ph-fill ph-seal-check text-base"></i>
+              <span data-i18n="googleVerifiedTag">پشتڕاستکری ب Google</span>
+            </div>
+            <div id="googleVerifiedEmailLabel" dir="ltr" class="text-xs font-extrabold text-brand-700"></div>
+            <h2 class="font-display font-extrabold text-lg text-ink-900" data-i18n="googleCompleteTitle">تەمامکرنا زانیاریێن گەهاندنێ</h2>
+            <p class="text-xs text-ink-600 leading-relaxed" data-i18n="googleCompleteSub">ئیمەیڵێ تە ب فەرمی هاتە پشتڕاستکرن — تنێ ژمارە و ناڤونیشانێ خۆ بنڤیسە بۆ گەهاندنا کەلوپەلی.</p>
+          </div>
+
+          <form id="googleCompleteForm" onsubmit="handleGoogleCompleteSubmit(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="fullNameLabel">ناڤێ سیانی / دروست</label>
+              <input id="googleCompleteNameInput" type="text" required data-i18n-placeholder="fullNamePlaceholder"
+                placeholder="نموونە: کاروان ئەحمەد"
+                class="w-full min-h-[44px] px-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-bold text-ink-900 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="cityLabel">پارێزگەهـ / باژێڕ</label>
+                <select id="googleCompleteCityInput"
+                  class="w-full h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-xs font-bold transition">
+                  <option value="Duhok">دهۆک — Duhok</option>
+                  <option value="Zakho">زاخۆ — Zakho</option>
+                  <option value="Erbil">هەولێر — Erbil</option>
+                  <option value="Sulaymaniyah">سلێمانی — Sulaymaniyah</option>
+                  <option value="Akre">ئاکرێ — Akre</option>
+                  <option value="Amedi">ئامێدی — Amedi</option>
+                  <option value="Semel">سێمێل — Semel</option>
+                  <option value="Kirkuk">کەرکووک — Kirkuk</option>
+                  <option value="Mosul">موسڵ — Mosul</option>
+                  <option value="Baghdad">بەغدا — Baghdad</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="phoneLabel">ژمارا مۆبایلێ (+964)</label>
+                <div dir="ltr"
+                  class="flex items-center min-h-[44px] rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus-within:border-brand-600 focus-within:bg-white overflow-hidden transition">
+                  <span class="px-2.5 py-2 bg-brand-50 text-brand-700 font-extrabold text-xs border-r border-[#E2E8F0] shrink-0 tabular-nums">+964</span>
+                  <input id="googleCompletePhoneInput" type="tel" dir="ltr" inputmode="numeric" required
+                    oninput="cleanIraqPhoneInput(this)" placeholder="750 123 4567"
+                    class="w-full px-2.5 py-2 bg-transparent text-sm font-bold text-ink-900 tabular-nums text-left" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="addressLabel">ناڤونیشانێ گەهاندنێ (تاخ و جادە)</label>
+              <input id="googleCompleteAddressInput" type="text" required data-i18n-placeholder="addressPlaceholder"
+                placeholder="نموونە: تاخێ ماڵتا، جادا سەرەکی"
+                class="w-full min-h-[44px] px-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-medium transition" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="passwordLabel">پاسۆرد</label>
+              <div dir="ltr" class="relative">
+                <input id="googleCompletePasswordInput" type="password" dir="ltr" required minlength="6" placeholder="••••••"
+                  class="w-full min-h-[44px] pl-3.5 pr-10 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-semibold text-left" />
+                <button type="button" onclick="togglePassVisibility('googleCompletePasswordInput', 'googleCompleteEye')"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-ink-400 hover:text-ink-900 flex items-center justify-center">
+                  <i id="googleCompleteEye" class="ph-bold ph-eye text-base"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="googleCompleteSubmitBtn"
+              class="w-full min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-display font-extrabold text-sm shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 transition disabled:opacity-60">
+              <span data-i18n="googleCompleteSubmitBtn">تەمامکرن و چوونا ژوور</span>
+              <i class="ph-bold ph-check-circle text-base"></i>
+            </button>
+            <button type="button" onclick="backToAuthMain()"
+              class="w-full min-h-[40px] rounded-2xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-700 font-bold text-xs transition"
+              data-i18n="backBtn">زڤڕین</button>
+          </form>
+        </div>
+      </div>
+
+      <button type="button" onclick="enterGuestMode()"
+        class="w-full min-h-[44px] rounded-2xl bg-white hover:bg-brand-50 border border-[#E8ECF2] text-ink-700 hover:text-brand-700 font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+        <i class="ph-bold ph-compass text-base"></i>
+        <span data-i18n="continueAsGuestBtn">تەماشەکرن وەکی مێهڤان</span>
+      </button>
+    </div>
+
+    <div class="max-w-md w-full mx-auto text-center space-y-1">
+      <button type="button" onclick="openLegalModal()" class="text-[11px] font-bold text-ink-600 hover:text-brand-600 transition" data-i18n="legalBtnLabel">
+        مەرج و سیاسەتا تایبەتمەندیێ
+      </button>
+      <div class="text-[11px] text-ink-400 font-semibold">
+        Kurd Bid © 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MAIN CUSTOMER STOREFRONT (ZERO VISIBLE ADMIN UI)         -->
+  <!-- ======================================================== -->
+  <div id="mainApp" class="hidden min-h-screen flex flex-col">
+    <!-- Clean Apple-Style Frosted Top Header -->
+    <header class="sticky top-0 z-40 bb-glass border-b border-black/[0.06]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-15 sm:h-16 py-2 flex items-center justify-between gap-2">
+        <!-- Brand Logo (Secret 5-tap unlocks hidden console) -->
+        <div onclick="handleSecretLogoTap()" class="flex items-center gap-2.5 text-start shrink-0 select-none cursor-pointer group">
+          <img src="./assets/icons/icon-192.png" alt="Kurd Bid" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl ring-1 ring-black/5 shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105" />
+          <div>
+            <span class="font-display font-black text-base sm:text-lg tracking-tight text-ink-900 block leading-tight">
+              Kurd <span class="text-brand-600">Bid</span>
+            </span>
+            <span class="text-[10px] font-extrabold text-emerald-600 flex items-center gap-1 leading-tight">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
+              <span data-i18n="liveBadge">ڕاستەوخۆ</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Desktop 5-Tab Nav -->
+        <nav class="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-[#F2F4F8] border border-black/[0.05]">
+          <button type="button" onclick="switchTab('home')" data-nav-tab="home"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-house text-base"></i>
+            <span data-i18n="navHome">سەرەکی</span>
+          </button>
+          <button type="button" onclick="switchTab('bids')" data-nav-tab="bids"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-gavel text-base"></i>
+            <span data-i18n="navBids">پێشنیار</span>
+            <span id="desktopBidsBadge"
+              class="hidden px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px] ltr-num">0</span>
+          </button>
+          <button type="button" onclick="switchTab('wins')" data-nav-tab="wins"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-trophy text-base"></i>
+            <span data-i18n="navWins">برن</span>
+            <span id="desktopWinsBadge"
+              class="hidden px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] ltr-num">0</span>
+          </button>
+          <button type="button" onclick="switchTab('saved')" data-nav-tab="saved"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-heart text-base"></i>
+            <span data-i18n="navSaved">دڵخواز</span>
+          </button>
+          <button type="button" onclick="switchTab('profile')" data-nav-tab="profile"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-user-circle text-base"></i>
+            <span data-i18n="navProfile">هەژمار</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls (Compact & Zero-Overflow on 340px+ Mobile) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Discreet button shown ONLY while signed into an active admin session -->
+          <button type="button" id="secretAdminSessionBtn" onclick="toggleAdminWorkspace()"
+            class="hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-ink-900 text-white flex items-center justify-center transition hover:bg-ink-700 shadow-sm"
+            aria-label="Console">
+            <i class="ph-bold ph-sliders-horizontal text-sm"></i>
+          </button>
+
+          <!-- Sleek Native-Style Language Dropdown Pill -->
+          <div class="relative" id="headerLangWrap">
+            <button type="button" onclick="toggleLangMenu(event)" id="headerLangBtn"
+              class="h-8 sm:h-9 px-2.5 rounded-xl bg-white hover:bg-brand-50 border border-[#E5E7F0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-[11px] sm:text-xs font-extrabold text-ink-900 flex items-center justify-center gap-1 transition">
+              <i class="ph-bold ph-globe text-brand-600 text-sm"></i>
+              <span id="headerLangLabel">بادینی</span>
+            </button>
+            <div id="headerLangMenu"
+              class="hidden absolute top-full mt-1.5 end-0 w-32 rounded-2xl bg-white border border-[#E8ECF2] shadow-xl p-1 z-50 space-y-0.5">
+              <button type="button" onclick="selectLangFromMenu('ku_ba')" class="w-full px-3 py-2 rounded-xl text-xs font-extrabold text-start hover:bg-brand-50 transition">بادینی</button>
+              <button type="button" onclick="selectLangFromMenu('ku_so')" class="w-full px-3 py-2 rounded-xl text-xs font-extrabold text-start hover:bg-brand-50 transition">سۆرانی</button>
+              <button type="button" onclick="selectLangFromMenu('ar')" class="w-full px-3 py-2 rounded-xl text-xs font-extrabold text-start hover:bg-brand-50 transition">العربية</button>
+              <button type="button" onclick="selectLangFromMenu('en')" class="w-full px-3 py-2 rounded-xl text-xs font-extrabold text-start hover:bg-brand-50 transition">English</button>
+            </div>
+          </div>
+
+          <!-- Night / Day Theme Toggle -->
+          <button type="button" onclick="toggleThemeMode()" id="headerThemeBtn"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white hover:bg-brand-50 border border-[#E5E7F0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-ink-800 flex items-center justify-center transition"
+            aria-label="Theme">
+            <i id="headerThemeIcon" class="ph-fill ph-moon-stars text-brand-600 text-sm sm:text-base"></i>
+          </button>
+
+          <!-- Notification Bell (Kurd Bid Notification Center) -->
+          <button type="button" onclick="openNotificationsModal()"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white hover:bg-brand-50 border border-[#E5E7F0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-ink-800 flex items-center justify-center transition relative"
+            aria-label="Notifications">
+            <i class="ph-bold ph-bell text-sm sm:text-base"></i>
+            <span id="notifBadgeCount"
+              class="hidden absolute -top-1 -end-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center ltr-num">0</span>
+          </button>
+
+          <!-- Support Chat -->
+          <button type="button" onclick="openSupportModal()"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white hover:bg-brand-50 border border-[#E5E7F0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-brand-700 flex items-center justify-center transition relative"
+            aria-label="Support">
+            <i class="ph-bold ph-headset text-sm sm:text-base"></i>
+            <span id="supportHeaderBadge"
+              class="hidden absolute -top-1 -end-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center ltr-num">0</span>
+          </button>
+
+          <!-- Desktop Sound Toggle -->
+          <button type="button" onclick="toggleSound()" id="soundToggleBtn"
+            class="hidden sm:flex w-9 h-9 rounded-xl bg-white hover:bg-brand-50 border border-[#E5E7F0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-ink-700 items-center justify-center transition"
+            aria-label="Sound">
+            <i id="soundToggleIcon" class="ph-bold ph-speaker-high text-base text-brand-600"></i>
+          </button>
+
+          <!-- Desktop User Pill -->
+          <button type="button" id="headerAuthBtn" onclick="handleHeaderAuthAction()"
+            class="hidden md:flex items-center gap-2 ps-1.5 pe-3 py-1 rounded-xl bg-brand-50/90 border border-brand-200/80 text-xs font-extrabold text-brand-700 hover:bg-brand-100 transition">
+            <span id="headerUserAvatar"
+              class="w-7 h-7 rounded-lg bg-brand-600 text-white font-extrabold flex items-center justify-center text-xs">U</span>
+            <span id="headerUserName" class="max-w-[96px] truncate">User</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-5">
+
+      <!-- ========================================= -->
+      <!-- VIEW 1: HOME / EXPLORE (2-COL MOBILE!)    -->
+      <!-- ========================================= -->
+      <section id="view-home" class="space-y-5">
+
+        <!-- Auto-Rotating Kurd Bid Hero Banner Carousel -->
+        <div id="heroCarousel"
+          class="rounded-[24px] p-5 sm:p-6 text-white relative overflow-hidden">
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div id="heroSlideViewport" dir="ltr" class="block w-full max-w-xl overflow-hidden select-none">
+              <div id="heroSlideTrack" class="kb-hero-track"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 sm:gap-2.5 shrink-0">
+              <div class="px-3 py-2.5 rounded-2xl bg-white/[0.11] backdrop-blur-md border border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] text-center">
+                <div id="heroLiveCount" class="font-display font-black text-lg sm:text-2xl ltr-num">0</div>
+                <div class="text-[10px] text-white/85 font-bold" data-i18n="statLive">ڕاستەوخۆ</div>
+              </div>
+              <div class="px-3 py-2.5 rounded-2xl bg-white/[0.11] backdrop-blur-md border border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] text-center">
+                <div id="heroTotalItemsCount" class="font-display font-black text-lg sm:text-2xl ltr-num">0</div>
+                <div class="text-[10px] text-white/85 font-bold" data-i18n="statTotalItems">کەلوپەل</div>
+              </div>
+              <div class="px-3 py-2.5 rounded-2xl bg-emerald-500/[0.22] backdrop-blur-md border border-emerald-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] text-center">
+                <div class="font-display font-black text-lg sm:text-2xl text-emerald-300">100%</div>
+                <div class="text-[10px] text-emerald-100 font-bold" data-i18n="statCash">پشکنینکری</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide Dots -->
+          <div id="heroDots" class="relative z-10 flex items-center justify-center md:justify-start gap-1.5 mt-3.5"></div>
+        </div>
+
+        <!-- Sleek Single-Layer Floating Search + Kurd Bid Category Pill Bar -->
+        <div class="relative z-20 flex items-center gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <i class="ph-bold ph-magnifying-glass absolute top-1/2 -translate-y-1/2 start-4 text-brand-600 text-base pointer-events-none"></i>
+            <input id="homeSearchInput" type="text" oninput="renderHomeView()"
+              data-i18n-placeholder="searchPlaceholder" placeholder="لێگەڕیان ب ناڤ یان ID (نموونە: 0001)..."
+              class="kb-search-pill w-full h-[46px] ps-11 pe-10 rounded-2xl text-xs sm:text-sm font-semibold text-ink-900 placeholder:text-ink-400 transition" />
+            <button type="button" id="homeSearchClearBtn" onclick="clearHomeSearch()"
+              class="hidden absolute top-1/2 -translate-y-1/2 end-2.5 w-7 h-7 rounded-xl bg-[#F1F5F9] hover:bg-brand-50 text-ink-600 hover:text-brand-700 items-center justify-center transition"
+              aria-label="Clear search">
+              <i class="ph-bold ph-x text-xs"></i>
+            </button>
+          </div>
+
+          <div class="relative shrink-0" id="homeCategoryDropdownWrap">
+            <button type="button" id="homeCategoryDropdownBtn" onclick="toggleHomeCategoryMenu(event)"
+              class="kb-search-pill h-[46px] px-3.5 sm:px-4 rounded-2xl hover:border-brand-300 text-xs font-extrabold text-ink-900 flex items-center justify-center gap-1.5 transition">
+              <i id="homeCategoryBtnIcon" class="ph-fill ph-squares-four text-brand-600 text-sm shrink-0"></i>
+              <span id="homeCategoryBtnLabel" class="max-w-[96px] sm:max-w-[136px] truncate">هەمی</span>
+              <i class="ph-bold ph-caret-down text-[11px] text-ink-400 shrink-0"></i>
+            </button>
+
+            <div id="homeCategoryMenu"
+              class="hidden absolute top-full mt-2 end-0 w-56 max-h-[340px] overflow-y-auto rounded-2xl bg-white border border-[#EAECF2] shadow-2xl p-1.5 z-50 space-y-0.5">
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Auctions Section (2 Items Per Row on Mobile!) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="font-display font-black text-base sm:text-lg text-ink-900 flex items-center gap-2">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                <i class="ph-fill ph-fire text-sm sm:text-base"></i>
+              </span>
+              <span id="homeGridHeading" data-i18n="secLiveNow">نوکە ڕاستەوخۆ</span>
+            </h2>
+          </div>
+          <div id="homeAuctionsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        </div>
+
+        <!-- Upcoming Scheduled Strip -->
+        <div id="upcomingStripSection" class="hidden space-y-3">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="font-display font-black text-base sm:text-lg text-ink-900 flex items-center gap-2">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <i class="ph-fill ph-bell-ringing text-sm sm:text-base"></i>
+              </span>
+              <span data-i18n="secUpcoming">ب زوویی دێ دەستپێکەن</span>
+            </h2>
+          </div>
+          <div id="upcomingCardsRow" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- VIEW 2: MY BIDS (2-COL MOBILE!)           -->
+      <!-- ========================================= -->
+      <section id="view-bids" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-display font-black text-xl sm:text-2xl text-ink-900" data-i18n="myBidsHeading">پێشنیارێن من
+            </h1>
+            <p class="text-xs text-ink-600" data-i18n="myBidsSub">دووڤچوونا هەمی مەزادان بکە دا کەس ل پێش تە نەکەڤیت.
+            </p>
+          </div>
+          <div class="inline-flex p-1 rounded-2xl bg-white border border-[#E8ECF2] self-start">
+            <button type="button" onclick="setMyBidsFilter('all')" data-bids-filter="all"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition" data-i18n="tabAllMyBids">هەمی</button>
+            <button type="button" onclick="setMyBidsFilter('winning')" data-bids-filter="winning"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition" data-i18n="tabWinning">ل پێشم</button>
+            <button type="button" onclick="setMyBidsFilter('outbid')" data-bids-filter="outbid"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition" data-i18n="tabOutbid">کەفتنە پێش من</button>
+          </div>
+        </div>
+        <div id="myBidsBody" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- VIEW 3: WIN LIST & CASH ORDER TRACKER     -->
+      <!-- ========================================= -->
+      <section id="view-wins" class="hidden space-y-4">
+        <div>
+          <h1 class="font-display font-black text-xl sm:text-2xl text-ink-900" data-i18n="winsHeading">برن و داواکاری</h1>
+          <p class="text-xs text-ink-600" data-i18n="winsSub">کەلوپەلێن تە برین ب Product ID و قۆناغێن گەهاندنێ.
+          </p>
+        </div>
+        <div id="winsBody" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- VIEW 4: WISHLIST & ALARMS (2-COL MOBILE!) -->
+      <!-- ========================================= -->
+      <section id="view-saved" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-display font-black text-xl sm:text-2xl text-ink-900" data-i18n="savedHeading">دڵخواز و
+              ئاگەهدارکرن</h1>
+            <p class="text-xs text-ink-600" data-i18n="savedSub">کەلوپەلێن دڵخواز و ئاگەهدارکرنێن مەزادان (Alarm).</p>
+          </div>
+          <div class="inline-flex p-1 rounded-2xl bg-white border border-[#E8ECF2] self-start">
+            <button type="button" onclick="setSavedSubTab('wishlist')" data-saved-tab="wishlist"
+              class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+              <i class="ph-fill ph-heart text-sm"></i>
+              <span data-i18n="tabWishlist">دڵخواز</span>
+            </button>
+            <button type="button" onclick="setSavedSubTab('alarms')" data-saved-tab="alarms"
+              class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+              <i class="ph-fill ph-bell-ringing text-sm"></i>
+              <span data-i18n="tabAlarms">ئاگەهدارکرن</span>
+            </button>
+          </div>
+        </div>
+        <div id="savedBody" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- VIEW 5: PROFILE & ACCOUNT                 -->
+      <!-- ========================================= -->
+      <section id="view-profile" class="hidden max-w-2xl mx-auto space-y-4">
+        <div id="profileDynamicContent" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- VIEW 6: COMPLETELY HIDDEN ADMIN CONSOLE   -->
+      <!-- ========================================= -->
+      <section id="view-admin" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-ink-900 text-white flex items-center justify-center text-xl shadow-sm">
+              <i class="ph-bold ph-sliders-horizontal"></i>
+            </div>
+            <div>
+              <h1 class="font-display font-black text-xl sm:text-2xl text-ink-900" data-i18n="adminTitle">بڕێڤەبرنا
+                سیستەمی</h1>
+              <p class="text-xs text-ink-600">Kurd Bid • Live Control</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openAdminAuctionForm()"
+              class="h-[42px] px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm transition">
+              <i class="ph-bold ph-plus-circle text-base"></i>
+              <span data-i18n="adminAddBtn">مەزادا نووی</span>
+            </button>
+            <button type="button" onclick="switchTab('home')"
+              class="h-[42px] px-4 rounded-2xl bg-white hover:bg-[#F8FAFC] border border-[#E8ECF2] text-ink-800 font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="ph-bold ph-arrow-u-up-left text-base"></i>
+              <span data-i18n="adminExitBtn">زڤڕین بۆ ئەپێ</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="adminKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <div id="adminRevenueStrip"></div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" onclick="setAdminTab('auctions')" data-admin-tab="auctions"
+            class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 border transition">
+            <i class="ph-bold ph-gavel text-sm"></i> <span data-i18n="adminTabAuctions">مەزاد</span>
+          </button>
+          <button type="button" onclick="setAdminTab('orders')" data-admin-tab="orders"
+            class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 border transition">
+            <i class="ph-bold ph-package text-sm"></i> <span data-i18n="adminTabOrders">داواکاری</span>
+          </button>
+          <button type="button" onclick="setAdminTab('finance')" data-admin-tab="finance"
+            class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 border transition">
+            <i class="ph-bold ph-lock-key text-sm"></i> <span data-i18n="adminTabFinance">کۆمێ پارەی</span>
+          </button>
+          <button type="button" onclick="setAdminTab('users')" data-admin-tab="users"
+            class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 border transition">
+            <i class="ph-bold ph-users text-sm"></i> <span data-i18n="adminTabUsers">مشتەری</span>
+          </button>
+          <button type="button" onclick="setAdminTab('support')" data-admin-tab="support"
+            class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 border transition">
+            <i class="ph-bold ph-chats-circle text-sm"></i>
+            <span data-i18n="adminTabSupport">نامێن پشتەڤانیێ</span>
+            <span id="adminSupportTabBadge"
+              class="hidden px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black ltr-num">0</span>
+          </button>
+          <button type="button" onclick="setAdminTab('settings')" data-admin-tab="settings"
+            class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 border transition">
+            <i class="ph-bold ph-lock-key text-sm"></i> <span data-i18n="adminTabSettings">ڕێکخستن</span>
+          </button>
+        </div>
+
+        <div id="adminTabBody" class="space-y-3.5"></div>
+      </section>
+    </main>
+
+    <!-- 5-Tab Native Mobile Bottom Navigation (Kurd Bid Style) -->
+    <nav id="mobileBottomNav"
+      class="lg:hidden fixed bottom-0 inset-x-0 z-40 bb-glass border-t border-[#E8ECF2] px-1 pt-1.5 safe-bottom-nav">
+      <div class="max-w-md mx-auto grid grid-cols-5 gap-0.5">
+        <button type="button" onclick="switchTab('home')" data-mobile-tab="home"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold transition">
+          <i class="ph-bold ph-house text-xl"></i>
+          <span class="mt-0.5 truncate max-w-full px-0.5" data-i18n="navHome">سەرەکی</span>
+        </button>
+        <button type="button" onclick="switchTab('bids')" data-mobile-tab="bids"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold transition relative">
+          <i class="ph-bold ph-gavel text-xl"></i>
+          <span class="mt-0.5 truncate max-w-full px-0.5" data-i18n="navBids">پێشنیار</span>
+          <span id="mobileBidsBadge"
+            class="hidden absolute top-0.5 end-2 px-1.5 rounded-full bg-brand-600 text-white text-[9px] ltr-num">0</span>
+        </button>
+        <button type="button" onclick="switchTab('wins')" data-mobile-tab="wins"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold transition relative">
+          <i class="ph-bold ph-trophy text-xl"></i>
+          <span class="mt-0.5 truncate max-w-full px-0.5" data-i18n="navWins">برن</span>
+          <span id="mobileWinsBadge"
+            class="hidden absolute top-0.5 end-2 px-1.5 rounded-full bg-emerald-600 text-white text-[9px] ltr-num">0</span>
+        </button>
+        <button type="button" onclick="switchTab('saved')" data-mobile-tab="saved"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold transition">
+          <i class="ph-bold ph-heart text-xl"></i>
+          <span class="mt-0.5 truncate max-w-full px-0.5" data-i18n="navSaved">دڵخواز</span>
+        </button>
+        <button type="button" onclick="switchTab('profile')" data-mobile-tab="profile"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold transition">
+          <i class="ph-bold ph-user-circle text-xl"></i>
+          <span class="mt-0.5 truncate max-w-full px-0.5" data-i18n="navProfile">هەژمار</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: LIVE AUCTION ROOM / ITEM DETAILS                  -->
+  <!-- ======================================================== -->
+  <div id="auctionDetailModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[75] bg-ink-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
+    <div id="auctionDetailBody"
+      class="bg-white w-full sm:max-w-lg sm:rounded-[28px] rounded-t-[28px] max-h-[92vh] overflow-y-auto overflow-x-hidden shadow-2xl border border-[#EAECF2]">
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: NOTIFICATION CENTER (KURD BID FEATURE)            -->
+  <!-- ======================================================== -->
+  <div id="notificationsModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[77] bg-ink-900/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div
+      class="bg-white w-full sm:max-w-md sm:rounded-[26px] rounded-t-[26px] max-h-[82vh] flex flex-col shadow-2xl border border-[#E8ECF2] overflow-hidden sheet-in">
+      <div class="px-5 py-3.5 border-b border-[#E8ECF2] flex items-center justify-between shrink-0">
+        <h3 class="font-display font-black text-base text-ink-900 flex items-center gap-2">
+          <i class="ph-fill ph-bell-ringing text-brand-600"></i>
+          <span data-i18n="notifTitle">ئاگەهداریێن من</span>
+        </h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="markAllNotificationsRead()"
+            class="text-xs font-extrabold text-brand-600 hover:text-brand-700" data-i18n="markAllReadBtn">هەمی وەکی
+            خاندی</button>
+          <button type="button" onclick="closeModal('notificationsModal')"
+            class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
+            <i class="ph-bold ph-x"></i>
+          </button>
+        </div>
+      </div>
+      <div id="notificationsList" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#F4F5F9]"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: CASH DELIVERY RECEIPT                             -->
+  <!-- ======================================================== -->
+  <div id="cashReceiptModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[79] bg-ink-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="cashReceiptBody" class="bb-card max-w-sm w-full p-6 space-y-4 sheet-in"></div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: PRINTABLE PRODUCT & DELIVERY STICKER              -->
+  <!-- ======================================================== -->
+  <div id="stickerPrintModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[84] bg-ink-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-[24px] max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E8ECF2] sheet-in">
+      <div class="no-print flex items-center justify-between">
+        <h3 class="font-display font-black text-base text-ink-900 flex items-center gap-2">
+          <i class="ph-bold ph-sticker text-brand-600 text-lg"></i>
+          <span data-i18n="stickerModalTitle">ستیکەرێ کەلوپەل و گەهاندنێ</span>
+        </h3>
+        <button type="button" onclick="closeModal('stickerPrintModal')"
+          class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <div id="printableStickerCard" class="rounded-2xl border-2 border-ink-900 bg-white p-4 text-ink-900 space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <button type="button" onclick="window.print()"
+        class="no-print w-full h-[46px] rounded-2xl bg-ink-900 hover:bg-ink-700 text-white font-display font-extrabold text-sm flex items-center justify-center gap-2 transition">
+        <i class="ph-bold ph-printer text-lg"></i>
+        <span data-i18n="printStickerNowBtn">چاپکرنا ستیکەری (Print)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: LIVE CUSTOMER SUPPORT CHAT                        -->
+  <!-- ======================================================== -->
+  <div id="supportChatModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[78] bg-ink-900/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div
+      class="bg-white w-full sm:max-w-md sm:rounded-[26px] rounded-t-[26px] h-[82vh] sm:h-[580px] flex flex-col shadow-2xl border border-[#E8ECF2] overflow-hidden sheet-in">
+      <div
+        class="px-5 py-4 bg-gradient-to-r from-brand-700 to-brand-600 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl">
+            <i class="ph-fill ph-headset"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-sm" data-i18n="supportCardTitle">پشتەڤانیا ڕاستەوخۆ (Live Chat)
+            </h3>
+            <span class="text-[11px] text-white/85 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="supportCustomerAccountTag" class="truncate max-w-[210px]">Kurd Bid Support</span>
+            </span>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('supportChatModal')"
+          class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div id="supportMessagesList" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F5F9]"></div>
+      <form onsubmit="handleSupportSend(event)"
+        class="p-3 bg-white border-t border-[#E8ECF2] flex items-center gap-2 shrink-0">
+        <input id="supportMessageInput" type="text" required data-i18n-placeholder="supportPlaceholder"
+          placeholder="ناما خۆ بنڤیسە..."
+          class="flex-1 min-w-0 h-[44px] px-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-medium" />
+        <button type="submit"
+          class="w-11 h-11 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shrink-0 transition">
+          <i class="ph-fill ph-paper-plane-tilt text-lg"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: INSTALL APP (iOS & ANDROID GUIDE)                 -->
+  <!-- ======================================================== -->
+  <div id="installAppModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[82] bg-ink-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bb-card max-w-sm w-full p-6 space-y-4 sheet-in">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <img src="./assets/icons/icon-192.png" alt="Kurd Bid" class="w-11 h-11 rounded-2xl shadow-sm shrink-0" />
+          <div>
+            <h3 class="font-display font-extrabold text-base text-ink-900" data-i18n="installModalTitle">داگرتنا ئەپێ
+              Kurd Bid</h3>
+            <p class="text-[11px] text-ink-600">iOS &amp; Android</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('installAppModal')"
+          class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <button type="button" id="nativeInstallTriggerBtn" onclick="triggerNativePwaInstall()"
+        class="hidden w-full min-h-[46px] rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+        <i class="ph-bold ph-download-simple text-lg"></i>
+        <span data-i18n="installOneTapBtn">داگرتن ب ئێک کلیک</span>
+      </button>
+      <div class="space-y-2.5 text-xs text-ink-700">
+        <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+          <div class="font-extrabold text-ink-900 flex items-center gap-1.5">
+            <i class="ph-fill ph-apple-logo text-base"></i> <span>iPhone / iPad (iOS Safari)</span>
+          </div>
+          <p data-i18n="installIosSteps">١. ل براوزەرێ Safari دوگمەیا Share بتیکینە. ٢. هەلبژێرە «Add to Home Screen» و
+            پاشان «Add».</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+          <div class="font-extrabold text-ink-900 flex items-center gap-1.5">
+            <i class="ph-fill ph-android-logo text-base text-emerald-600"></i> <span>Android (Chrome)</span>
+          </div>
+          <p data-i18n="installAndroidSteps">١. ل براوزەرێ Chrome سێ خالێن سەرێ (⋮) بتیکینە. ٢. هەلبژێرە «Install app»
+            یان «Add to Home screen».</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: SECRET DISCREET ACCESS GATE (NO HINTS!)           -->
+  <!-- ======================================================== -->
+  <div id="secretGateModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[85] bg-ink-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bb-card max-w-xs w-full p-6 space-y-4 sheet-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-ink-900 text-white flex items-center justify-center">
+            <i class="ph-bold ph-lock-key text-lg"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-sm text-ink-900" data-i18n="adminPassTitle">پشتڕاستکرنا
+            دەستپێگەهشتنێ</h3>
+        </div>
+        <button type="button" onclick="closeModal('secretGateModal')"
+          class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div id="secretGateError"
+        class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+      <form onsubmit="handleSecretGateSubmit(event)" class="space-y-3">
+        <input id="secretGateIdInput" type="password" dir="ltr" required autocomplete="off"
+          placeholder="Code 1"
+          class="w-full h-[46px] px-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-ink-900 text-sm font-bold text-left" />
+        <input id="secretGateInput" type="password" dir="ltr" required autocomplete="off"
+          data-i18n-placeholder="adminPassPlaceholder" placeholder="Code 2"
+          class="w-full h-[46px] px-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-ink-900 text-sm font-bold text-left" />
+        <button type="submit"
+          class="w-full h-[46px] rounded-2xl bg-ink-900 hover:bg-ink-700 text-white font-display font-extrabold text-sm transition"
+          data-i18n="adminUnlockBtn">چوونا ژوور</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: HIDDEN ADMIN CREATE / EDIT AUCTION                -->
+  <!-- ======================================================== -->
+  <div id="adminAuctionModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[80] bg-ink-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
+    <div
+      class="bg-white w-full sm:max-w-xl sm:rounded-[26px] rounded-t-[26px] max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E8ECF2] p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="adminAuctionModalTitle" class="font-display font-black text-lg text-ink-900" data-i18n="adminAddBtn">
+          مەزادا نووی</h3>
+        <button type="button" onclick="closeModal('adminAuctionModal')"
+          class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form id="adminAuctionForm" onsubmit="handleAdminAuctionSave(event)" class="space-y-3.5">
+        <input type="hidden" id="editAuctionId" />
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-ink-700" data-i18n="itemPhotoLabel">وێنێ کەلوپەلی</label>
+            <span id="adminPhotoCountBadge" class="text-[11px] font-extrabold text-brand-600 ltr-num">0 / 5</span>
+          </div>
+          <div id="imageDropZone" onclick="document.getElementById('auctionImageFile').click()"
+            class="border-2 border-dashed border-[#CBD5E1] bg-[#F8FAFC] rounded-2xl p-4 text-center cursor-pointer hover:border-brand-600 transition space-y-2">
+            <img id="auctionImagePreview" src="" alt="Preview"
+              class="hidden mx-auto max-h-40 rounded-xl object-contain" />
+            <div id="dropZonePlaceholder" class="space-y-1 py-2">
+              <i class="ph-bold ph-images text-3xl text-brand-600"></i>
+              <p class="text-xs font-bold text-ink-700" data-i18n="dropZoneText">وێنەی بکێشە ڤێرێ یان کلیک بکە</p>
+              <p class="text-[11px] font-semibold text-ink-500" data-i18n="photosUpTo5Hint">دشێی ١ هەتا ٥ وێنەیان پێکڤە هەلبژێری</p>
+            </div>
+            <input id="auctionImageFile" type="file" accept="image/*" multiple class="hidden"
+              onchange="handleImageFilesSelected(this.files)" />
+          </div>
+          <div id="adminGalleryThumbs" class="hidden mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div class="mt-2 flex items-center gap-1.5">
+            <input id="auctionImageUrlInput" type="url" dir="ltr" placeholder="https://..."
+              class="flex-1 min-w-0 h-[38px] px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs focus:border-brand-600 text-left" />
+            <button type="button" onclick="addImageUrlToDraft()"
+              class="h-[38px] px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-extrabold shrink-0"
+              data-i18n="addPhotoUrlBtn">زێدەکرن</button>
+            <button type="button" onclick="clearAuctionImage()"
+              class="h-[38px] px-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold shrink-0"
+              data-i18n="clearBtn">ژێبرن</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="productIdInputLabel">Product ID (کۆدێ
+              ستیکەری)</label>
+            <input id="auctionCodeInput" type="text" dir="ltr" required placeholder="ID-0010"
+              class="w-full h-[44px] px-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-black tabular-nums text-left" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="itemTitleLabel">ناڤێ کەلوپەلی</label>
+            <input id="auctionTitleInput" type="text" required
+              class="w-full h-[44px] px-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-medium" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="categoryLabel">پۆلێن</label>
+            <select id="auctionCategoryInput"
+              class="w-full h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold focus:border-brand-600">
+              <option value="phones" data-i18n="catPhones">مۆبایل</option>
+              <option value="electronics" data-i18n="catElectronics">ئەلکترۆنیات</option>
+              <option value="computers" data-i18n="catComputers">کۆمپیوتەر</option>
+              <option value="home" data-i18n="catHome">مال و مەتبەخ</option>
+              <option value="appliances" data-i18n="catAppliances">کارەبایی</option>
+              <option value="gaming" data-i18n="catGaming">گەیمینگ</option>
+              <option value="watches" data-i18n="catWatches">دەمژمێر</option>
+              <option value="beauty" data-i18n="catBeauty">جوانی و عەتر</option>
+              <option value="fashion" data-i18n="catFashion">جلوبەرگ</option>
+              <option value="tools" data-i18n="catTools">ترۆمبێل و ئامێر</option>
+              <option value="kids" data-i18n="catKids">زارۆک و یاری</option>
+              <option value="sports" data-i18n="catSports">وەرزش</option>
+              <option value="amazon_box" data-i18n="catAmazonBox">بۆکسێن کورد بید</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="conditionLabel">ڕەوشا کەلوپەلی</label>
+            <select id="auctionConditionInput"
+              class="w-full h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold focus:border-brand-600">
+              <option value="new" data-i18n="condNew">نووی (New)</option>
+              <option value="open_box" data-i18n="condOpenBox">بکارهاتی • بۆکس ڤەکری</option>
+              <option value="used" data-i18n="condUsed">بکارهاتی (Used)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-ink-700 mb-1" data-i18n="retailInputLabel">نرخێ دروست (Real Price)</label>
+            <input id="auctionRetailPriceInput" type="number" dir="ltr" min="0" placeholder="180000"
+              class="w-full h-[42px] px-2.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold tabular-nums text-left" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-ink-700 mb-1" data-i18n="startPriceLabel">نرخێ دەستپێکا
+              مەزادێ</label>
+            <input id="auctionStartPriceInput" type="number" dir="ltr" min="1" required
+              class="w-full h-[42px] px-2.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold tabular-nums text-left" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-ink-700 mb-1" data-i18n="minStepLabel">زێدەکرن (کێمترین
+              ١,٠٠٠)</label>
+            <input id="auctionStepInput" type="number" dir="ltr" min="1000" step="500" value="1000" required
+              class="w-full h-[42px] px-2.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold tabular-nums text-left" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="scheduleModeLabel">جۆرێ دەستپێکرنێ</label>
+            <select id="auctionScheduleMode" onchange="toggleScheduleStartInput()"
+              class="w-full h-[42px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold">
+              <option value="now" data-i18n="modeStartNow">نوکە ڕاستەوخۆ دەستپێبکەت</option>
+              <option value="upcoming" data-i18n="modeUpcoming">ب زوویی (خشتەکری)</option>
+            </select>
+          </div>
+
+          <div id="scheduleStartWrap" class="hidden">
+            <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="startInMinLabel">دەستپێبکەت پشتی (ڕۆژ و خولەک)</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div dir="ltr" class="kb-unit-box h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus-within:bg-white flex items-center justify-between gap-2 transition">
+                <input id="auctionStartInDaysInput" type="number" dir="ltr" min="0" max="365" value="0"
+                  class="w-full min-w-0 bg-transparent border-0 outline-none text-sm font-black tabular-nums text-left text-ink-900" />
+                <span class="px-2.5 py-1 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-extrabold shrink-0" data-i18n="dayShort">ڕۆژ</span>
+              </div>
+              <div dir="ltr" class="kb-unit-box h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus-within:bg-white flex items-center justify-between gap-2 transition">
+                <input id="auctionStartInMinInput" type="number" dir="ltr" min="0" max="10080" value="30"
+                  class="w-full min-w-0 bg-transparent border-0 outline-none text-sm font-black tabular-nums text-left text-ink-900" />
+                <span class="px-2.5 py-1 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-extrabold shrink-0" data-i18n="minShort">خولەک</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="durationMinLabel">ماوێ مەزادێ (ڕۆژ و خولەک)</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div dir="ltr" class="kb-unit-box h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus-within:bg-white flex items-center justify-between gap-2 transition">
+                <input id="auctionDurationDaysInput" type="number" dir="ltr" min="0" max="365" value="0"
+                  class="w-full min-w-0 bg-transparent border-0 outline-none text-sm font-black tabular-nums text-left text-ink-900" />
+                <span class="px-2.5 py-1 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-extrabold shrink-0" data-i18n="dayShort">ڕۆژ</span>
+              </div>
+              <div dir="ltr" class="kb-unit-box h-[44px] px-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus-within:bg-white flex items-center justify-between gap-2 transition">
+                <input id="auctionDurationInput" type="number" dir="ltr" min="0" max="10080" value="60"
+                  class="w-full min-w-0 bg-transparent border-0 outline-none text-sm font-black tabular-nums text-left text-ink-900" />
+                <span class="px-2.5 py-1 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-extrabold shrink-0" data-i18n="minShort">خولەک</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1" data-i18n="descLabel">تایبەتمەندی و زانیاریێن کەلوپەلی (Product Details)</label>
+          <textarea id="auctionDescInput" rows="3" required
+            class="w-full p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] focus:bg-white focus:border-brand-600 text-sm font-medium"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-display font-extrabold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+          <i class="ph-bold ph-check-circle text-lg"></i>
+          <span data-i18n="saveAuctionBtn">تۆمارکرنا مەزادێ</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: FULL-SCREEN PHOTO ZOOM LIGHTBOX (120FPS SLIDER)   -->
+  <!-- ======================================================== -->
+  <div id="imageZoomModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[95] flex flex-col justify-between p-4 select-none">
+    <div class="flex items-center justify-between text-white z-10">
+      <span id="imageZoomCounter" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-black ltr-num">1 / 1</span>
+      <button type="button" onclick="closeModal('imageZoomModal')"
+        class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+        <i class="ph-bold ph-x text-lg"></i>
+      </button>
+    </div>
+
+    <div id="imageZoomViewport" dir="ltr" class="flex-1 flex items-center relative overflow-hidden my-2 kb-zoom-viewport">
+      <button type="button" id="imageZoomPrevBtn" onclick="event.stopPropagation(); stepZoomGallery(-1)"
+        class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center">
+        <i class="ph-bold ph-caret-left text-lg"></i>
+      </button>
+      <div id="imageZoomTrack" class="kb-zoom-track"></div>
+      <button type="button" id="imageZoomNextBtn" onclick="event.stopPropagation(); stepZoomGallery(1)"
+        class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center">
+        <i class="ph-bold ph-caret-right text-lg"></i>
+      </button>
+    </div>
+
+    <div id="imageZoomDots" dir="ltr" class="flex items-center justify-center gap-1.5 pb-2 z-10"></div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: TERMS OF SERVICE & PRIVACY POLICY (STORE READY)   -->
+  <!-- ======================================================== -->
+  <div id="legalModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[90] bg-ink-900/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg sm:rounded-[28px] rounded-t-[28px] max-h-[88vh] flex flex-col shadow-2xl border border-[#EAECF2] overflow-hidden sheet-in">
+      <div class="px-5 py-4 border-b border-[#EAECF2] flex items-center justify-between shrink-0">
+        <h3 class="font-display font-black text-sm sm:text-base text-ink-900 flex items-center gap-2">
+          <i class="ph-fill ph-shield-check text-brand-600 text-lg"></i>
+          <span data-i18n="legalModalTitle">مەرجێن مەزادێ و سیاسەتا تایبەتمەندیێ</span>
+        </h3>
+        <button type="button" onclick="closeModal('legalModal')"
+          class="w-8 h-8 rounded-xl bg-[#F4F5F9] hover:bg-slate-200/70 text-ink-700 flex items-center justify-center">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed text-ink-700">
+        <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#EAECF2] space-y-1">
+          <h4 class="font-display font-black text-ink-900 text-xs sm:text-sm" data-i18n="legalSec1Title">١. یاسایێن بەشداریکرنێ د مەزادێ دا</h4>
+          <p data-i18n="legalSec1Body">هەر بەشداربوویەک پێدڤییە زانیاریێن دروست تۆمار بکەت.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#EAECF2] space-y-1">
+          <h4 class="font-display font-black text-ink-900 text-xs sm:text-sm" data-i18n="legalSec2Title">٢. گەهاندن و پشکنینا کەلوپەلی</h4>
+          <p data-i18n="legalSec2Body">هەر کەلوپەلەک ب کۆدێ فەرمی دهێتە گەهاندن.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#EAECF2] space-y-1">
+          <h4 class="font-display font-black text-ink-900 text-xs sm:text-sm" data-i18n="legalSec3Title">٣. سیاسەتا تایبەتمەندیێ و پاراستنا داتایان</h4>
+          <p data-i18n="legalSec3Body">زانیاریێن تە تنێ بۆ گەهاندنا داواکاریان بکاردهێن.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#EAECF2] space-y-1">
+          <h4 class="font-display font-black text-ink-900 text-xs sm:text-sm" data-i18n="legalSec4Title">٤. بەشداریکرنا بێبەرامبەر و ڕوونکرنا فەرمی</h4>
+          <p data-i18n="legalSec4Body">بەشداریکرن د مەزادێ دا ١٠٠٪ بێبەرامبەرە و چ کرێدتێن ب پارە نینن. کۆمپانیێن Apple Inc. و Google LLC سپۆنسەر یان هاوبەش نینن د چ مەزادان دا.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: CONFIRM PERMANENT ACCOUNT DELETION                -->
+  <!-- ======================================================== -->
+  <div id="deleteAccountModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-[92] bg-ink-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[26px] max-w-sm w-full p-6 space-y-4 shadow-2xl border border-[#EAECF2] sheet-in text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">
+        <i class="ph-fill ph-warning-circle"></i>
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="font-display font-black text-base text-ink-900" data-i18n="deleteAccountTitle">ژێبرنا هەژمارێ</h3>
+        <p class="text-xs text-ink-600 leading-relaxed" data-i18n="deleteAccountWarn">ئەرێ تۆ پشتڕاستی؟ هەمی زانیاریێن هەژمارا تە ب ئێکجاری دێ هێنە ژێبرن و ناڤەگەڕن.</p>
+      </div>
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" onclick="confirmDeleteMyAccount()"
+          class="w-full h-[46px] rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-display font-extrabold text-xs transition"
+          data-i18n="deleteAccountConfirmBtn">بەلێ، هەژمارا من ژێببە</button>
+        <button type="button" onclick="closeModal('deleteAccountModal')"
+          class="w-full h-[42px] rounded-2xl bg-[#F4F5F9] hover:bg-slate-200/70 text-ink-800 font-extrabold text-xs transition"
+          data-i18n="backBtn">زڤڕین</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/config.js?v=74"></script>
+  <script src="./assets/supabase.js?v=74"></script>
+  <script src="./assets/i18n.js?v=74"></script>
+  <script src="./assets/app.js?v=74"></script>
+</body>
+
+</html>

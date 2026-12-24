@@ -1,0 +1,19 @@
+{
+  "name": "kurd-bid",
+  "version": "1.0.0",
+  "description": "Kurd Bid — Live Auctions & 100% Cash on Delivery Platform for Kurdistan & Iraq (Web, Android & iOS)",
+  "private": true,
+  "scripts": {
+    "prepare:web": "node scripts/sync-www.js",
+    "sync:mobile": "npm run prepare:web && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.1",
+    "@capacitor/core": "^7.0.1",
+    "@capacitor/ios": "^7.0.1",
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.1"
+  }
+}
