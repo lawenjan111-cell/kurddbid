@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#6D28D9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -68,7 +68,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./assets/styles.css?v=74" />
+  <link rel="stylesheet" href="./assets/styles.css?v=75" />
 
   <!-- MINIMALIST APPLE iOS 27 LIQUID-GLASS MOTION SPLASH (LOGO + KURD BID ONLY) -->
   <style id="kbSplashCriticalStyles">
@@ -870,11 +870,11 @@
   <!-- MAIN CUSTOMER STOREFRONT (ZERO VISIBLE ADMIN UI)         -->
   <!-- ======================================================== -->
   <div id="mainApp" class="hidden min-h-screen flex flex-col">
-    <!-- Clean Apple-Style Frosted Top Header -->
-    <header class="sticky top-0 z-40 bb-glass border-b border-black/[0.06]">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-15 sm:h-16 py-2 flex items-center justify-between gap-2">
+    <!-- Clean Apple-Style Frosted Top Header (Dynamic Island & Safe-Area Ready) -->
+    <header id="appMainHeader" class="sticky top-0 z-40 bb-glass border-b border-black/[0.06]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-[56px] sm:min-h-[64px] py-2 flex items-center justify-between gap-2">
         <!-- Brand Logo (Secret 5-tap unlocks hidden console) -->
-        <div onclick="handleSecretLogoTap()" class="flex items-center gap-2.5 text-start shrink-0 select-none cursor-pointer group">
+        <div onclick="handleSecretLogoTap()" class="flex items-center gap-2 sm:gap-2.5 text-start shrink-0 select-none cursor-pointer group">
           <img src="./assets/icons/icon-192.png" alt="Kurd Bid" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl ring-1 ring-black/5 shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105" />
           <div>
             <span class="font-display font-black text-base sm:text-lg tracking-tight text-ink-900 block leading-tight">
@@ -921,7 +921,7 @@
         </nav>
 
         <!-- Right Controls (Compact & Zero-Overflow on 340px+ Mobile) -->
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <!-- Discreet button shown ONLY while signed into an active admin session -->
           <button type="button" id="secretAdminSessionBtn" onclick="toggleAdminWorkspace()"
             class="hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-ink-900 text-white flex items-center justify-center transition hover:bg-ink-700 shadow-sm"
@@ -1278,8 +1278,8 @@
             class="text-xs font-extrabold text-brand-600 hover:text-brand-700" data-i18n="markAllReadBtn">هەمی وەکی
             خاندی</button>
           <button type="button" onclick="closeModal('notificationsModal')"
-            class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
-            <i class="ph-bold ph-x"></i>
+            class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-700 flex items-center justify-center shrink-0" aria-label="Close">
+            <i class="ph-bold ph-x text-base"></i>
           </button>
         </div>
       </div>
@@ -1307,8 +1307,8 @@
           <span data-i18n="stickerModalTitle">ستیکەرێ کەلوپەل و گەهاندنێ</span>
         </h3>
         <button type="button" onclick="closeModal('stickerPrintModal')"
-          class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
-          <i class="ph-bold ph-x"></i>
+          class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-700 flex items-center justify-center shrink-0" aria-label="Close">
+          <i class="ph-bold ph-x text-base"></i>
         </button>
       </div>
 
@@ -1347,8 +1347,8 @@
           </div>
         </div>
         <button type="button" onclick="closeModal('supportChatModal')"
-          class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">
-          <i class="ph-bold ph-x"></i>
+          class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0" aria-label="Close">
+          <i class="ph-bold ph-x text-base"></i>
         </button>
       </div>
       <div id="supportMessagesList" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F5F9]"></div>
@@ -1381,8 +1381,8 @@
           </div>
         </div>
         <button type="button" onclick="closeModal('installAppModal')"
-          class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
-          <i class="ph-bold ph-x"></i>
+          class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-700 flex items-center justify-center shrink-0" aria-label="Close">
+          <i class="ph-bold ph-x text-base"></i>
         </button>
       </div>
       <button type="button" id="nativeInstallTriggerBtn" onclick="triggerNativePwaInstall()"
@@ -1424,8 +1424,8 @@
             دەستپێگەهشتنێ</h3>
         </div>
         <button type="button" onclick="closeModal('secretGateModal')"
-          class="w-8 h-8 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-600 flex items-center justify-center">
-          <i class="ph-bold ph-x"></i>
+          class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-brand-50 text-ink-700 flex items-center justify-center shrink-0" aria-label="Close">
+          <i class="ph-bold ph-x text-base"></i>
         </button>
       </div>
       <div id="secretGateError"
@@ -1621,11 +1621,11 @@
   <!-- ======================================================== -->
   <div id="imageZoomModal" role="dialog" aria-modal="true"
     class="hidden fixed inset-0 z-[95] flex flex-col justify-between p-4 select-none">
-    <div class="flex items-center justify-between text-white z-10">
-      <span id="imageZoomCounter" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-black ltr-num">1 / 1</span>
-      <button type="button" onclick="closeModal('imageZoomModal')"
-        class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
-        <i class="ph-bold ph-x text-lg"></i>
+    <div class="flex items-center justify-between text-white z-20">
+      <span id="imageZoomCounter" class="px-3.5 py-1.5 rounded-full bg-white/18 border border-white/20 text-xs font-black ltr-num">1 / 1</span>
+      <button type="button" id="imageZoomCloseBtn" onclick="closeModal('imageZoomModal')" aria-label="Close"
+        class="w-11 h-11 rounded-full bg-white/22 hover:bg-white/32 border border-white/35 text-white shadow-lg flex items-center justify-center active:scale-95 transition">
+        <i class="ph-bold ph-x text-xl"></i>
       </button>
     </div>
 
@@ -1656,8 +1656,8 @@
           <span data-i18n="legalModalTitle">مەرجێن مەزادێ و سیاسەتا تایبەتمەندیێ</span>
         </h3>
         <button type="button" onclick="closeModal('legalModal')"
-          class="w-8 h-8 rounded-xl bg-[#F4F5F9] hover:bg-slate-200/70 text-ink-700 flex items-center justify-center">
-          <i class="ph-bold ph-x"></i>
+          class="w-9 h-9 rounded-xl bg-[#F4F5F9] hover:bg-slate-200/70 text-ink-700 flex items-center justify-center shrink-0" aria-label="Close">
+          <i class="ph-bold ph-x text-base"></i>
         </button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed text-ink-700">
@@ -1705,10 +1705,10 @@
     </div>
   </div>
 
-  <script src="./assets/config.js?v=74"></script>
-  <script src="./assets/supabase.js?v=74"></script>
-  <script src="./assets/i18n.js?v=74"></script>
-  <script src="./assets/app.js?v=74"></script>
+  <script src="./assets/config.js?v=75"></script>
+  <script src="./assets/supabase.js?v=75"></script>
+  <script src="./assets/i18n.js?v=75"></script>
+  <script src="./assets/app.js?v=75"></script>
 </body>
 
 </html>

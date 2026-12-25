@@ -3987,7 +3987,7 @@ function renderAuctionDetail(auctionId) {
   }
 
   box.innerHTML = `
-    <div class="sticky top-0 z-10 bb-glass px-4 pt-2.5 pb-2.5 border-b border-[#EAECF2]">
+    <div id="detailStickyHeader" class="sticky top-0 z-10 bb-glass px-4 pt-3 pb-2.5 border-b border-[#EAECF2] select-none">
       <div class="kb-sheet-grabber"></div>
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -3999,19 +3999,19 @@ function renderAuctionDetail(auctionId) {
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           ${phase !== 'ended' ? `
-            <button type="button" onclick="toggleAlarm('${a.id}')" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#F4F5F9] hover:bg-amber-50 flex items-center justify-center transition" aria-label="Alarm">
+            <button type="button" onclick="toggleAlarm('${a.id}')" class="w-9 h-9 rounded-xl bg-[#F4F5F9] hover:bg-amber-50 flex items-center justify-center transition" aria-label="Alarm">
               <i class="${isAlarmed ? 'ph-fill ph-bell-ringing text-amber-500' : 'ph-bold ph-bell text-ink-700'} text-sm sm:text-base"></i>
             </button>` : ''}
-          <button type="button" onclick="toggleWishlist('${a.id}')" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#F4F5F9] hover:bg-rose-50 flex items-center justify-center transition" aria-label="Wishlist">
+          <button type="button" onclick="toggleWishlist('${a.id}')" class="w-9 h-9 rounded-xl bg-[#F4F5F9] hover:bg-rose-50 flex items-center justify-center transition" aria-label="Wishlist">
             <i class="${isWished ? 'ph-fill ph-heart text-rose-500' : 'ph-bold ph-heart text-ink-700'} text-sm sm:text-base"></i>
           </button>
-          <button type="button" onclick="shareAuction('${a.id}')" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#F4F5F9] hover:bg-brand-50 flex items-center justify-center text-ink-700 transition" aria-label="Share">
+          <button type="button" onclick="shareAuction('${a.id}')" class="w-9 h-9 rounded-xl bg-[#F4F5F9] hover:bg-brand-50 flex items-center justify-center text-ink-700 transition" aria-label="Share">
             <i class="ph-bold ph-share-network text-sm sm:text-base"></i>
           </button>
-          <button type="button" onclick="reportAuctionItem('${a.id}')" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#F4F5F9] hover:bg-rose-50 flex items-center justify-center text-ink-500 hover:text-rose-600 transition" title="${escapeHtml(t('reportItemBtn'))}" aria-label="Report">
+          <button type="button" onclick="reportAuctionItem('${a.id}')" class="w-9 h-9 rounded-xl bg-[#F4F5F9] hover:bg-rose-50 flex items-center justify-center text-ink-500 hover:text-rose-600 transition" title="${escapeHtml(t('reportItemBtn'))}" aria-label="Report">
             <i class="ph-bold ph-flag text-sm sm:text-base"></i>
           </button>
-          <button type="button" onclick="closeModal('auctionDetailModal')" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#F4F5F9] hover:bg-slate-200/70 text-ink-700 flex items-center justify-center transition" aria-label="Close">
+          <button type="button" id="detailCloseBtn" onclick="closeModal('auctionDetailModal')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-ink-900 hover:bg-ink-700 text-white shadow-sm flex items-center justify-center transition shrink-0" aria-label="Close">
             <i class="ph-bold ph-x text-base sm:text-lg"></i>
           </button>
         </div>
@@ -4193,7 +4193,7 @@ function openCashReceipt(orderId) {
           <span class="text-[11px] font-bold text-ink-400 ltr-num">${escapeHtml(o.id)} • ${escapeHtml(o.auctionCode || '')}</span>
         </div>
       </div>
-      <button type="button" onclick="closeModal('cashReceiptModal')" class="w-8 h-8 rounded-xl bg-[#F8FAFC] text-ink-600 flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+      <button type="button" onclick="closeModal('cashReceiptModal')" class="w-9 h-9 rounded-xl bg-[#F8FAFC] text-ink-700 flex items-center justify-center shrink-0" aria-label="Close"><i class="ph-bold ph-x text-base"></i></button>
     </div>
     <div class="space-y-2 text-xs">
       <div class="font-extrabold text-ink-900">${escapeHtml(o.auctionTitle)}</div>
@@ -6989,6 +6989,7 @@ function initInteractions() {
   });
 
   initInteractivePhotoSliders();
+  initMobileSafeAreaAndSheetGestures();
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
@@ -7486,6 +7487,98 @@ async function adminTestEmailJs() {
     showToast(`کۆدێ تاقیکرنێ (${code}) چوو بۆ ${target.trim()}!`, 'success');
   } catch (err) {
     showToast('خەلەتی د EmailJS دا: ' + (err?.message || err), 'error');
+  }
+}
+
+function syncMobileSafeAreaInsets() {
+  try {
+    const root = document.documentElement;
+    if (!root) return;
+    const ua = navigator.userAgent || '';
+    const isIosCap = (window.Capacitor && typeof window.Capacitor.getPlatform === 'function' && window.Capacitor.getPlatform() === 'ios')
+      || Boolean(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bridge);
+    const isIosStandalone = (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+      && (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches);
+
+    if (!isIosCap && !isIosStandalone) return;
+
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none;';
+    document.body.appendChild(probe);
+    const cs = window.getComputedStyle(probe);
+    const envTop = parseFloat(cs.paddingTop) || 0;
+    const envBottom = parseFloat(cs.paddingBottom) || 0;
+    probe.remove();
+
+    const maxDim = Math.max(window.screen?.height || 0, window.screen?.width || 0);
+    const isPortrait = window.innerHeight >= window.innerWidth;
+    if (isPortrait && envTop < 20) {
+      // Dynamic Island iPhones (852pt / 874pt / 932pt / 956pt) = 59px; Notch iPhones (812pt / 844pt / 896pt / 926pt) = 50px; SE = 20px
+      const fallbackTop = maxDim >= 850 ? 59 : (maxDim >= 812 ? 50 : 20);
+      const curTop = parseFloat(root.style.getPropertyValue('--kb-native-top')) || 0;
+      if (curTop < fallbackTop) {
+        root.style.setProperty('--kb-native-top', `${fallbackTop}px`);
+      }
+    }
+    if (envBottom < 16 && maxDim >= 812) {
+      const curBot = parseFloat(root.style.getPropertyValue('--kb-native-bottom')) || 0;
+      if (curBot < 34) {
+        root.style.setProperty('--kb-native-bottom', '34px');
+      }
+    }
+  } catch (e) {}
+}
+
+function initMobileSafeAreaAndSheetGestures() {
+  syncMobileSafeAreaInsets();
+  window.addEventListener('resize', syncMobileSafeAreaInsets, { passive: true });
+  window.addEventListener('orientationchange', () => setTimeout(syncMobileSafeAreaInsets, 120), { passive: true });
+
+  // iOS-style swipe-down on item detail sticky header to dismiss effortlessly with one thumb
+  const detailModal = document.getElementById('auctionDetailModal');
+  const detailBody = document.getElementById('auctionDetailBody');
+  if (detailModal && detailBody) {
+    let startY = 0;
+    let pullDy = 0;
+    let pulling = false;
+
+    detailBody.addEventListener('touchstart', e => {
+      if (!e.touches || e.touches.length !== 1) return;
+      const onHeader = Boolean(e.target.closest('#detailStickyHeader')) && !Boolean(e.target.closest('button'));
+      if (!onHeader && detailBody.scrollTop > 0) return;
+      if (!onHeader) return;
+      startY = e.touches[0].clientY;
+      pullDy = 0;
+      pulling = true;
+      detailBody.style.transition = 'none';
+    }, { passive: true });
+
+    detailBody.addEventListener('touchmove', e => {
+      if (!pulling || !e.touches || e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - startY;
+      if (dy > 0) {
+        pullDy = dy;
+        detailBody.style.transform = `translate3d(0, ${Math.min(dy * 0.78, 220)}px, 0)`;
+      } else {
+        pullDy = 0;
+        detailBody.style.transform = '';
+      }
+    }, { passive: true });
+
+    const endPull = () => {
+      if (!pulling) return;
+      pulling = false;
+      detailBody.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
+      detailBody.style.transform = '';
+      setTimeout(() => { detailBody.style.transition = ''; }, 210);
+      if (pullDy > 68) {
+        closeModal('auctionDetailModal');
+      }
+      pullDy = 0;
+    };
+
+    detailBody.addEventListener('touchend', endPull, { passive: true });
+    detailBody.addEventListener('touchcancel', endPull, { passive: true });
   }
 }
 

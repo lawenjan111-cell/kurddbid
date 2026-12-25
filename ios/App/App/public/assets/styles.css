@@ -65,6 +65,17 @@ textarea {
 /* ========================================================================== */
 /* CRISP APPLE STORE & KURD BID LUXURY EDITORIAL DESIGN SYSTEM                */
 /* ========================================================================== */
+:root {
+  --kb-native-top: 0px;
+  --kb-native-bottom: 0px;
+  --kb-native-left: 0px;
+  --kb-native-right: 0px;
+  --kb-safe-top: max(env(safe-area-inset-top, 0px), var(--kb-native-top, 0px));
+  --kb-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--kb-native-bottom, 0px));
+  --kb-safe-left: max(env(safe-area-inset-left, 0px), var(--kb-native-left, 0px));
+  --kb-safe-right: max(env(safe-area-inset-right, 0px), var(--kb-native-right, 0px));
+}
+
 body {
   position: relative;
   background-color: #F6F7FB;
@@ -73,12 +84,26 @@ body {
   color: #0F172A;
   overflow-x: hidden;
   line-height: 1.58;
-  padding-top: env(safe-area-inset-top);
   overscroll-behavior-y: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Dynamic Island, Notch & Android Cutout Safe-Area Header & Viewport Rules */
+#appMainHeader {
+  padding-top: var(--kb-safe-top);
+  padding-left: var(--kb-safe-left);
+  padding-right: var(--kb-safe-right);
+}
+
+#smsBannerArea {
+  top: calc(var(--kb-safe-top) + 10px) !important;
+}
+
 #authScreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: calc(var(--kb-safe-top) + 14px) !important;
+  padding-bottom: calc(var(--kb-safe-bottom) + 20px) !important;
   background: radial-gradient(700px circle at 50% 0%, rgba(109, 40, 217, 0.06) 0%, rgba(245, 246, 250, 0) 70%), #F5F6FA !important;
 }
 
@@ -453,12 +478,20 @@ html.dark .kb-card-timer .bb-time-group.is-urgent .bb-time-lbl {
     0 8px 20px -8px rgba(109, 40, 217, 0.12);
 }
 
-/* Clean Floating Bottom Tab Bar on Mobile */
+/* Clean Floating Bottom Tab Bar & Full Bottom Safe-Area Clearance on Mobile */
 @media (max-width: 1023px) {
+  #mainApp > main {
+    padding-bottom: calc(96px + var(--kb-safe-bottom)) !important;
+  }
+
+  #toastArea {
+    bottom: calc(86px + var(--kb-safe-bottom)) !important;
+  }
+
   #mobileBottomNav {
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    left: 12px;
-    right: 12px;
+    bottom: calc(8px + var(--kb-safe-bottom));
+    left: calc(12px + var(--kb-safe-left));
+    right: calc(12px + var(--kb-safe-right));
     max-width: 430px;
     margin: 0 auto;
     padding: 5px 6px !important;
@@ -962,7 +995,7 @@ html.dark .cd-unit-urgent {
 }
 
 .safe-bottom-nav {
-  padding-bottom: calc(0.45rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(0.45rem + var(--kb-safe-bottom));
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -1265,17 +1298,74 @@ article.bb-card:active {
 #notificationsModal,
 #supportChatModal,
 #adminAuctionModal,
-#legalModal,
+#legalModal {
+  padding-top: calc(var(--kb-safe-top) + 16px) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 #cashReceiptModal,
 #stickerPrintModal,
 #installAppModal,
 #secretGateModal,
 #deleteAccountModal {
+  padding-top: calc(var(--kb-safe-top) + 16px) !important;
+  padding-bottom: calc(var(--kb-safe-bottom) + 16px) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
+#cashReceiptModal > div,
+#stickerPrintModal > div,
+#installAppModal > div,
+#secretGateModal > div,
+#deleteAccountModal > div {
+  max-height: calc(100vh - var(--kb-safe-top) - var(--kb-safe-bottom) - 32px);
+  max-height: calc(100dvh - var(--kb-safe-top) - var(--kb-safe-bottom) - 32px);
+  overflow-y: auto;
+}
+
+@media (max-width: 639px) {
+  #auctionDetailBody,
+  #notificationsModal > div,
+  #supportChatModal > div,
+  #adminAuctionModal > div,
+  #legalModal > div {
+    max-height: calc(100vh - var(--kb-safe-top) - 20px) !important;
+    max-height: calc(100dvh - var(--kb-safe-top) - 20px) !important;
+  }
+
+  #supportChatModal > div {
+    height: calc(84vh - var(--kb-safe-top)) !important;
+    height: calc(84dvh - var(--kb-safe-top)) !important;
+  }
+}
+
+#auctionDetailBody > div:last-child {
+  padding-bottom: calc(22px + var(--kb-safe-bottom)) !important;
+}
+
+#notificationsList {
+  padding-bottom: calc(16px + var(--kb-safe-bottom)) !important;
+}
+
+#supportChatModal form {
+  padding-bottom: calc(12px + var(--kb-safe-bottom)) !important;
+}
+
+#adminAuctionModal > div {
+  padding-bottom: calc(24px + var(--kb-safe-bottom)) !important;
+}
+
+#legalModal > div > div:last-child {
+  padding-bottom: calc(20px + var(--kb-safe-bottom)) !important;
+}
+
 #imageZoomModal {
+  padding-top: calc(var(--kb-safe-top) + 18px) !important;
+  padding-bottom: calc(var(--kb-safe-bottom) + 22px) !important;
+  padding-left: calc(var(--kb-safe-left) + 16px) !important;
+  padding-right: calc(var(--kb-safe-right) + 16px) !important;
   background-color: rgba(5, 7, 15, 0.95) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

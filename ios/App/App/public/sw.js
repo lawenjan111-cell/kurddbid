@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kurd-bid-v74';
+const CACHE_NAME = 'kurd-bid-v75';
 const CORE_ASSETS = [
   './',
   './index.html',
